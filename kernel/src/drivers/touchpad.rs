@@ -699,6 +699,7 @@ fn serve(mut p: Pad) -> ! {
     if line.is_none() { note("reading by the clock"); }
     ACTIVE.store(true, Ordering::Release);
     let (mut nothing, mut quiet_since, mut trust) = (0, crate::arch::pit::uptime_ms(), Trust::new());
+    let mut resets = 0;
     loop {
         if NIGHT.load(Ordering::Acquire) == TO_SLEEP { night(&mut p, line); quiet_since = crate::arch::pit::uptime_ms(); }
         let now = crate::arch::pit::uptime_ms();
@@ -717,8 +718,24 @@ fn serve(mut p: Pad) -> ! {
         if raised {
             // a line that is up with nothing to read behind it is somebody else's, or broken
             nothing = if got { 0 } else { nothing + 1 };
+            if got { resets = 0; }
             let n = line.unwrap_or(0);
-            if nothing < 200 { again(n, got, &PENDING); } else {
+            if nothing < 200 { again(n, got, &PENDING); } else if line.is_some() && resets < 3 {
+                // the pad may be stuck: set it up again, as after a sleep
+                // (the line is still held by `interrupt`)
+                resets += 1;
+                note(&format!("interrupt {} says nothing: setting the pad up again ({} of 3)", name(n), resets));
+                match setup(&p.path, &p.hid, false, false) {
+                    Ok(new) if new.other.is_none() => p = new,
+                    Ok(_) => note("setting up again: not a touchpad any more"),
+                    Err(e) => note(&format!("setting up again: {}", e)),
+                }
+                nothing = 0;
+                trust = Trust::new();
+                PENDING.store(false, Ordering::Release);
+                gpio::restore(n);
+                gpio::hold(n, false);
+            } else {
                 note(&format!("interrupt {} says nothing: reading by the clock", name(n)));
                 line = None;
             }
