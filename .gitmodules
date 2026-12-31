@@ -1,6 +1,6 @@
 [submodule "invidio"]
 	path = invidio
-	url = https://github.com/tnuproject/invidio
+	url = https://github.com/superjankybros/invidio-frk
 [submodule "kernel/compat/bsd"]
 	path = kernel/compat/bsd
 	url = https://github.com/tnuproject/freetnu-bsd
