@@ -19,6 +19,19 @@ if [ -r /etc/locale.conf ]; then . /etc/locale.conf; export LANG; fi
 # for the others whatever they do
 ulimit -r 20
 ulimit -e 31
+# 10-freetnu.conf draws the login screen with the processor. Where invidio
+# found a GPU driver for the sessions, let the login screen use it too.
+o=/etc/sddm.conf.d/15-freetnu-gpu.conf
+rm -f $o
+if [ -r /run/invidio/env.sh ] && ! grep -q '^export LIBGL_ALWAYS_SOFTWARE' /run/invidio/env.sh; then
+    cat > $o <<'END'
+[General]
+GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell,QT_QPA_PLATFORM=wayland,XCURSOR_THEME=breeze_cursors
+
+[Wayland]
+CompositorCommand=env XCURSOR_THEME=breeze_cursors kwin_wayland --drm --no-global-shortcuts --no-kactivities --no-lockscreen
+END
+fi
 # wait for tnu-logind on the system bus
 sleep 2
 exec /usr/bin/sddm
