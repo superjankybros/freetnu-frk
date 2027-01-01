@@ -2,7 +2,7 @@
 QEMU      ?= qemu-system-x86_64
 QEMU_MEM  ?= 1G
 OVMF      ?= $(firstword $(wildcard /opt/homebrew/share/qemu/edk2-x86_64-code.fd /usr/share/qemu/edk2-x86_64-code.fd /usr/share/OVMF/OVMF_CODE.fd))
-# editions: minimal (default), server, kde-desktop (or desktop) -> build/FreeTNU-<ver>-x86_64-<edition>.iso
+# editions: minimal (default), server, kde-desktop (or desktop) -> build/Maxx-<ver>-x86_64-<edition>.iso
 # (build/freetnu.iso links to the last one built)
 EDITION   ?= minimal
 ISO       := build/freetnu.iso
@@ -62,7 +62,7 @@ iso-server:
 iso-desktop:
 	$(MAKE) iso EDITION=kde-desktop
 
-# 64-bit ARM (UEFI) -> build/FreeTNU-<ver>-aarch64-<edition>.iso; needs rustup's
+# 64-bit ARM (UEFI) -> build/Maxx-<ver>-aarch64-<edition>.iso; needs rustup's
 # rust-src and the target aarch64-unknown-none
 iso-arm: limine
 	tools/karm.sh

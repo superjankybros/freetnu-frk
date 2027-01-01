@@ -6,8 +6,9 @@ universev2 (used by CI and by anyone who only wants to build the ISO).
 
 It reads the signed index from a universev2 checkout in ./universev2 (or
 clones it), checks the Ed25519 signature, and downloads the .tpkg release
-assets for the packages every edition preinstalls, the offline ones (all of them with --all)
-into universev2/out/, where tools/build_rootfs.py expects them.
+assets into universev2/out/, where tools/build_rootfs.py expects them.
+By default this is every edition's packages; --minimal fetches only the minimal
+edition and offline repository, while --all fetches every package in the index.
 FREETNU_ARCH=aarch64 fetches those for 64-bit ARM, into universev2/out-aarch64/.
 """
 import hashlib, os, shutil, subprocess, sys, urllib.request
@@ -34,7 +35,12 @@ def main():
         sys.exit("fetch_universe: index signature verification FAILED")
     idx = br.parse_index(text.decode())
     # every edition's preinstalled packages (minimal, server, kde-desktop)
-    names = list(idx) if "--all" in sys.argv else br.closure(br.BASE_PKGS + br.OFFLINE_PKGS + br.SERVER_PKGS + br.DESKTOP_PKGS + br.LIVE_DESKTOP_PKGS, idx)
+    if "--all" in sys.argv:
+        names = list(idx)
+    elif "--minimal" in sys.argv:
+        names = br.closure(br.BASE_PKGS + br.OFFLINE_PKGS, idx)
+    else:
+        names = br.closure(br.BASE_PKGS + br.OFFLINE_PKGS + br.SERVER_PKGS + br.DESKTOP_PKGS + br.LIVE_DESKTOP_PKGS, idx)
     # (names the index does not have are skipped: applications still to be ported)
     os.makedirs(OUT, exist_ok=True)
     shutil.copyfile(idx_path, os.path.join(OUT, "Packages"))

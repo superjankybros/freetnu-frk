@@ -1,6 +1,6 @@
 # Updates and going back
 
-FreeTNU has two parts that are updated separately.
+Maxx has two parts that are updated separately.
 
 | | What | With |
 |---|---|---|

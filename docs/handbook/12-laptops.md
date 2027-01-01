@@ -16,7 +16,7 @@ On ASUS laptops the profile also sets the fans, like Fn+F.
 
 **Stop charging at 80 %** makes a battery last for more years. If your laptop
 can do it, the setting is in System Settings → Power Management → Advanced.
-FreeTNU sets it again at every start.
+Maxx sets it again at every start.
 
 In a terminal:
 

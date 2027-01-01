@@ -104,7 +104,7 @@ fn pkexec(a: &[String]) -> i32 {
             "--user" | "-u" if i + 1 < a.len() => { target = a[i + 1].clone(); i += 2; }
             "--disable-internal-agent" | "--keep-cwd" => i += 1,
             "--help" | "-h" => { println!("{}", USAGE); return 0; }
-            "--version" => { println!("pkexec version 125 (FreeTNU)"); return 0; }
+            "--version" => { println!("pkexec version 125 (Maxx)"); return 0; }
             _ => { eprintln!("{}", USAGE); return 127; }
         }
     }

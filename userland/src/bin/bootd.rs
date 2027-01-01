@@ -510,7 +510,7 @@ fn shutdown(units: &mut [Unit], cmd: u64) -> ! {
 fn main() -> i32 {
     if sys::getpid() != 1 { eprintln!("bootd: must be run as PID 1 (use bootctl)"); return 1; }
     let os = fs::read_to_string("/etc/os-release").unwrap_or_default();
-    let pretty = os.lines().find_map(|l| l.strip_prefix("PRETTY_NAME=")).map(|s| s.trim_matches('"').to_string()).unwrap_or(String::from("FreeTNU"));
+    let pretty = os.lines().find_map(|l| l.strip_prefix("PRETTY_NAME=")).map(|s| s.trim_matches('"').to_string()).unwrap_or(String::from("Maxx"));
     println!("\n\x1b[1mbootd 0.2.0\x1b[0m running in system mode. Welcome to \x1b[1;96m{}\x1b[0m!\n", pretty);
 
     tmpfiles();

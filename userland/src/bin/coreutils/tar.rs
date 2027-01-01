@@ -76,7 +76,7 @@ fn parse(a: &[String]) -> Result<Opt, i32> {
                 "absolute-names" => o.absolute = true, "keep-directory-symlink" => o.overwrite_dir = true, "wildcards" => o.wildcards = true, "remove-files" => o.remove = true,
                 "sort" | "format" | "blocking-factor" | "record-size" | "warning" | "pax-option" => { val()?; }
                 "overwrite" | "unlink-first" | "sparse" | "null" | "no-wildcards" | "anchored" | "no-anchored" | "totals" | "force-local" | "no-xattrs" | "xattrs" | "acls" | "no-acls" | "selinux" | "no-selinux" | "posix" | "delay-directory-restore" | "no-overwrite-dir" | "overwrite-dir" | "wildcards-match-slash" | "no-wildcards-match-slash" | "verbatim-files-from" | "ignore-failed-read" => {}
-                "help" => { println!("{}", HELP); return Err(0); } "version" => { println!("tar (FreeTNU) {}", env!("CARGO_PKG_VERSION")); return Err(0); }
+                "help" => { println!("{}", HELP); return Err(0); } "version" => { println!("tar (Maxx) {}", env!("CARGO_PKG_VERSION")); return Err(0); }
                 _ => return Err(fail(&format!("unknown option --{}\n{}", k, HELP))),
             }
             continue;

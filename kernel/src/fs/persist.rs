@@ -312,7 +312,7 @@ pub fn restore_image(dev: usize) -> i64 { install_image(dev, None) }
 
 /// Load the root image from `dev` into the VFS.
 pub fn load(dev: usize) -> Result<super::initrd::Stats, &'static str> {
-    let h = read_header(dev).ok_or("no FreeTNU root image header")?;
+    let h = read_header(dev).ok_or("no Maxx root image header")?;
     for slot in [h.active, h.active ^ 1] {
         let len = h.len[slot as usize];
         if len == 0 || len > h.cap { continue; }

@@ -4,7 +4,7 @@
 
 | What you see | Try |
 |---|---|
-| No FreeTNU menu | turn Secure Boot off; choose the disk or stick in the firmware's boot menu |
+| No Maxx menu | turn Secure Boot off; choose the disk or stick in the firmware's boot menu |
 | It stops with messages on screen | the entry *verbose boot* of the menu, and take a photo of the last lines |
 | A black screen after the messages | *safe graphics* |
 | It stops at USB, or restarts | *safe mode* |
@@ -22,7 +22,7 @@ power. If it stops once more, also without network cards, battery, touchpad
 and all processors but one; and if that does not help either, the page with
 the reason stays on the screen. `cat /proc/driver/failed` shows why the last
 start stopped. After a careful start that went well the next one is an
-ordinary one again; when that stops too, FreeTNU stays careful until there is
+ordinary one again; when that stops too, Maxx stays careful until there is
 another version of the kernel. `careful=0` on the command line forgets all of
 it. (This needs UEFI, which keeps the note while the computer is off.
 Without it the page stays the first time.)

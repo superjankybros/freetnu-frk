@@ -148,7 +148,7 @@ pub fn probe() {
             (v, id) => {
                 let kind = if d.subclass == 0x80 { "wireless" } else { "ethernet" };
                 crate::klog!("net: {} controller {:04x}:{:04x} at {:02x}:{:02x}.{} has no driver", kind, v, id, d.bus, d.dev, d.func);
-                if d.subclass == 0x80 { crate::klog!("net: hint: not in the BSD driver tables; use a USB ethernet/WiFi adapter supported by FreeTNU"); }
+                if d.subclass == 0x80 { crate::klog!("net: hint: not in the BSD driver tables; use a USB ethernet/WiFi adapter supported by Maxx"); }
                 None
             }
         };

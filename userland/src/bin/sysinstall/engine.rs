@@ -79,7 +79,7 @@ fn room(c: &Config, d: &Disk) -> Result<Room, String> {
     }
     let x = tnu::disks::find(&d.dev)?;
     let mut t = match &x.table { Ok(Some(t)) => t.clone(), Ok(None) => return Err(format!("{} has no partitions: use all of it", d.dev)), Err(e) => return Err(format!("{}: {}", d.dev, e)) };
-    if t.kind != Kind::Gpt { return Err(format!("{} has an old partition table (MBR). FreeTNU can be installed beside another system only with a GPT table; use the whole disk, or another one", d.dev)); }
+    if t.kind != Kind::Gpt { return Err(format!("{} has an old partition table (MBR). Maxx can be installed beside another system only with a GPT table; use the whole disk, or another one", d.dev)); }
     let at = match &c.place {
         Place::Free(at) => at.map(|m| m * mib),
         Place::Part(p) => {
@@ -112,7 +112,7 @@ fn beside(c: &Config, d: &Disk) -> Result<(Vec<System>, bool), String> {
     if !c.beside() { return Ok((others, c.bios)); }
     if !uefi && all.iter().any(|x| x.dev == d.dev && x.parts.iter().any(|p| p.ty.eq_ignore_ascii_case(diskfmt::GUID_ESP))) { return Err(String::from("this computer was started like an old PC (BIOS), but the system on the disk starts with UEFI. Start the installation medium with UEFI (its other entry in the boot menu of the computer), or use the whole disk")); }
     let code = systems::bios_code(&d.dev);
-    if !uefi && code { return Err(format!("another system starts from {} with the BIOS; FreeTNU would take its place. Use another disk, or the whole one", d.dev)); }
+    if !uefi && code { return Err(format!("another system starts from {} with the BIOS; Maxx would take its place. Use another disk, or the whole one", d.dev)); }
     Ok((others, c.bios && !code))
 }
 
@@ -187,21 +187,21 @@ fn layout(d: &Disk, b: &Boot, r: &Room, ids: &[[u8; 16]; 3]) -> Result<Layout, S
     Ok(Layout { parts, total: d.bytes / ss, table })
 }
 
-/// Room for FreeTNU: how much is needed on a disk, everything included.
+/// Room for Maxx: how much is needed on a disk, everything included.
 pub fn needed() -> u64 { sys::sysinfo().fs_bytes / 10 * 12 + (800 << 20) }
 
 fn limine_conf(c: &Config, root: &str, recovery: bool, others: &[System]) -> String {
     let entry = |title: &str, root: &str, more: &str, module: &str| format!("\n/{}\n    protocol: limine\n    path: boot():/boot/freetnu\n{}    cmdline: {}init=/sbin/bootd keymap={}{}\n", title, module, root, c.keymap, more);
-    let mut t = format!("timeout: {}\ninterface_branding: FreeTNU Boot Manager\ninterface_branding_colour: 6\nterm_background: 000000\nterm_foreground: c0caf5\n", if others.is_empty() { 3 } else { 6 });
+    let mut t = format!("timeout: {}\ninterface_branding: Maxx Boot Manager\ninterface_branding_colour: 6\nterm_background: 000000\nterm_foreground: c0caf5\n", if others.is_empty() { 3 } else { 6 });
     let r = format!("root=PARTUUID={} ", root);
     let km = if early_keymap(c) { "    module_path: boot():/boot/keymap.tkm\n" } else { "" };
-    t.push_str(&entry("FreeTNU", &r, " quiet", km));
-    t.push_str(&entry("FreeTNU (verbose boot)", &r, "", km));
-    t.push_str(&entry("FreeTNU (safe mode: no native USB, no ACPI platform drivers)", &r, " noxhci", km));
+    t.push_str(&entry("Mx", &r, " quiet", km));
+    t.push_str(&entry("Mx (verbose boot)", &r, "", km));
+    t.push_str(&entry("Mx (safe mode: no native USB, no ACPI platform drivers)", &r, " noxhci", km));
     // a GPU driver that leaves the screen black must not lock anybody out
-    t.push_str(&entry("FreeTNU (safe graphics: no GPU driver)", &r, " gfx=safe", km));
+    t.push_str(&entry("Mx (safe graphics: no GPU driver)", &r, " gfx=safe", km));
     for o in others { t.push_str(&format!("\n/{}\n    protocol: efi\n    path: guid({}):{}\n", o.name.replace('\n', " "), o.part, o.path)); }
-    if recovery { t.push_str(&entry("FreeTNU recovery (original system image, changes are not saved)", "", "", "    module_path: boot():/boot/initrd.tar\n")); }
+    if recovery { t.push_str(&entry("Mx recovery (original system image, changes are not saved)", "", "", "    module_path: boot():/boot/initrd.tar\n")); }
     t
 }
 
@@ -270,7 +270,7 @@ fn run(c: &mut Config, r: &Report, config_file: Option<&str>) -> Result<Done, St
         r.step(30, &format!("Making room: {} gets shorter", p));
         let x = tnu::disks::find(&d.dev)?;
         let p = at_dev(&x, p)?;
-        tnu::disks::resize(&x, p, p.bytes.saturating_sub(*by), &|s| r.detail(s)).map_err(|e| format!("{}. FreeTNU was not installed; what is on the disk is still there", e.trim_end_matches('.')))?;
+        tnu::disks::resize(&x, p, p.bytes.saturating_sub(*by), &|s| r.detail(s)).map_err(|e| format!("{}. Maxx was not installed; what is on the disk is still there", e.trim_end_matches('.')))?;
         // the same space as before, now for real
         m = room(&Config { place: Place::Free(Some(m.start / ((1 << 20) / d.ss))), ..c.clone() }, &d)?;
         l = layout(&d, &b, &m, &ids)?;
@@ -291,15 +291,15 @@ fn run(c: &mut Config, r: &Report, config_file: Option<&str>) -> Result<Done, St
         let _ = diskfmt::flush(fd);
     }
     sys::close(fd);
-    res.map_err(|e| if c.beside() { format!("{}. FreeTNU's space on {} is free again, and the other partitions are as they were; the installation can be started again", e.trim_end_matches('.'), d.dev) } else { format!("{}. {} has been erased and does not boot; the installation can be started again", e.trim_end_matches('.'), d.dev) })?;
+    res.map_err(|e| if c.beside() { format!("{}. Maxx's space on {} is free again, and the other partitions are as they were; the installation can be started again", e.trim_end_matches('.'), d.dev) } else { format!("{}. {} has been erased and does not boot; the installation can be started again", e.trim_end_matches('.'), d.dev) })?;
     // everything is on the disk before the firmware is asked: some are not to be trusted
     if systems::uefi() && (c.beside() || !others.is_empty() && d.kind != "USB") {
         let e = l.part("ESP");
         let file = if crate::config::PC { "\\EFI\\BOOT\\BOOTX64.EFI" } else { "\\EFI\\BOOT\\BOOTAA64.EFI" };
         if let Err(x) = systems::enter("FreeTNU", l.num("ESP"), e.start, e.sectors, &e.guid, file, &systems::ids(&tnu::disks::all())) {
             r.note(&format!("boot entry: {}", x));
-            done.start = Some(String::from("The firmware of this computer did not take FreeTNU into its list. If another system starts, open the boot menu of the computer (often F12, F9 or Esc) or its setup, and choose the partition of FreeTNU there"));
-        } else { r.note("FreeTNU is the first in the list of the firmware"); }
+            done.start = Some(String::from("The firmware of this computer did not take Maxx into its list. If another system starts, open the boot menu of the computer (often F12, F9 or Esc) or its setup, and choose the Maxx partition there"));
+        } else { r.note("Maxx is the first in the list of the firmware"); }
     }
     done.others = others.into_iter().map(|o| o.name).collect();
     Ok(done)
@@ -310,7 +310,7 @@ fn write(c: &Config, r: &Report, d: &Disk, l: &Layout, b: Boot, fd: i32) -> Resu
     let (esp, root) = (l.part("ESP"), l.part("FreeTNU"));
     let root_id = diskfmt::guid_fmt(&root.guid);
     match &l.table {
-        Some(t) => { r.step(35, &format!("Creating the partitions of FreeTNU on {} ({} {})", d.dev, d.kind, util::human_size(d.bytes))); t.write(fd)?; tnu::parts::reread(fd)?; }
+        Some(t) => { r.step(35, &format!("Creating the partitions of Maxx on {} ({} {})", d.dev, d.kind, util::human_size(d.bytes))); t.write(fd)?; tnu::parts::reread(fd)?; }
         None => { r.step(35, &format!("Creating GPT partition table on {} ({} {}, {} byte sectors)", d.dev, d.kind, util::human_size(d.bytes), ss)); diskfmt::write_gpt(fd, ss, l.total, &l.parts, diskfmt::random_guid())?; }
     }
     // signatures of what was there before

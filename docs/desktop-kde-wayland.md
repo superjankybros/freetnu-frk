@@ -3,12 +3,12 @@
 How the desktop edition is put together. For using it, see the
 [handbook](handbook/01-introduction.md).
 
-![Plasma on FreeTNU](screenshots/plasma-desktop.png)
+![Plasma on Maxx](screenshots/plasma-desktop.png)
 
 ## Desktop ISO
 
 ```bash
-make iso-desktop        # build/FreeTNU-<version>-x86_64-kde-desktop.iso, about 1.1 GB
+make iso-desktop        # build/Maxx-<version>-x86_64-kde-desktop.iso, about 1.1 GB
 ```
 
 It contains the normal live system plus these packages, already installed:
@@ -21,7 +21,7 @@ SDDM.
 Requirements: **at least 4 GB of RAM**. The live system runs from memory: its
 files stay packed there and are read when they are needed.
 
-## Installing on a FreeTNU system (real hardware)
+## Installing on a Maxx system (real hardware)
 
 On a system installed with `sysinstall` (or on the live system, with enough RAM):
 
@@ -41,7 +41,7 @@ the packages).
 
 ## How it fits together
 
-| Piece | On FreeTNU |
+| Piece | On Maxx |
 |---|---|
 | Display | `/dev/dri/card0`: a KMS driver over the boot framebuffer (dumb buffers, page flips, PRIME export/import) |
 | Display | with a driver for the graphics chip, that driver's `/dev/dri/card0`; KWin and programs then draw with it through Mesa |
@@ -54,7 +54,7 @@ the packages).
 | Network | `tnu-nmd`, with the D-Bus interface of NetworkManager |
 | Sound | PipeWire and WirePlumber on ALSA |
 | Input | evdev devices for libinput. While a compositor owns the display, the keyboard no longer also types into the text console |
-| Login | SDDM. PAM checks passwords through `tnu-checkpass` (FreeTNU `$tnu$` hashes). A PAM session helper creates `/run/user/<name>` (`XDG_RUNTIME_DIR`) |
+| Login | SDDM. PAM checks passwords through `tnu-checkpass` (Maxx `$tnu$` hashes). A PAM session helper creates `/run/user/<name>` (`XDG_RUNTIME_DIR`) |
 | Environment | `/etc/xdg/plasma-workspace/env/10-freetnu-graphics.sh`, also applied to SDDM sessions by `/usr/libexec/freetnu-wayland-session` |
 | Firefox | native Wayland, with its sandboxes on (seccomp filters and namespaces) |
 

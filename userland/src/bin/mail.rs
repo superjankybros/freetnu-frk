@@ -188,7 +188,7 @@ fn setup() -> i32 {
     let imap = prompt(&format!("IMAP server [{}]: ", di)).unwrap_or_default();
     let user = prompt(&format!("Login name [{}]: ", address)).unwrap_or_default();
     let password = users::read_password("Password (app password): ");
-    let cfg = format!("# FreeTNU mail account\nname={}\naddress={}\nsmtp={}\nimap={}\nuser={}\npassword={}\n",
+    let cfg = format!("# Maxx mail account\nname={}\naddress={}\nsmtp={}\nimap={}\nuser={}\npassword={}\n",
         name, address, if smtp.is_empty() { ds } else { smtp }, if imap.is_empty() { di } else { imap }, if user.is_empty() { address.clone() } else { user }, password);
     let _ = fs::mkdir_p(&format!("{}/.config/mail", u.home), 0o700);
     if let Err(e) = fs::write_mode(&account_path(), cfg.as_bytes(), 0o600) { eprintln!("mail: cannot save settings: {}", sys::strerror(e)); return 1; }
@@ -241,7 +241,7 @@ fn build_message(d: &Draft, from: &str) -> Vec<u8> {
     m.push_str(&format!("Subject: {}\n", encode_header(&d.subject)));
     m.push_str(&format!("Message-ID: <{}@{}>\n", random_hex(12), hostname()));
     if !d.in_reply_to.is_empty() { m.push_str(&format!("In-Reply-To: {}\nReferences: {}\n", d.in_reply_to, d.in_reply_to)); }
-    m.push_str("MIME-Version: 1.0\nUser-Agent: FreeTNU mail\n");
+    m.push_str("MIME-Version: 1.0\nUser-Agent: Maxx mail\n");
     let text = format!("Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n\n{}{}", d.body, if d.body.ends_with('\n') { "" } else { "\n" });
     if d.attach.is_empty() {
         m.push_str(&text);

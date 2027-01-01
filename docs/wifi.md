@@ -1,4 +1,4 @@
-# WiFi on FreeTNU
+# WiFi on Maxx
 
 ## The `wifi` tool
 
@@ -37,7 +37,7 @@ Scanning, association, WPA2 and WPA3, encryption, 802.11n/ac/ax rates and aggreg
 (`kernel/compat/bsd`, unchanged but for blocks marked `__FreeTNU__`). What
 OpenBSD's `ifconfig join` does is in `compat/bsd/freetnu/if_wlan.c`, for the
 `wifi` command and the desktop's network manager. Frames enter and leave
-FreeTNU's own network stack as Ethernet frames, so IPv4/IPv6, DHCP, SLAAC and
+Maxx's own network stack as Ethernet frames, so IPv4/IPv6, DHCP, SLAAC and
 sockets work on `wlan0` as on a cable. Every wireless interface is `wlanN`.
 
 Supported: open networks, WPA2-Personal and WPA3-Personal (CCMP), with
@@ -110,7 +110,7 @@ drivers in this tree, and what Linux knows beyond them, and generates:
 - `kernel/src/drivers/wlan/ids.rs`: the kernel matches PCI devices at boot
   and USB devices as the xHCI driver enumerates them;
 - `/usr/share/misc/wlandevs`: the text database behind `wifi hw`. A `no` in the
-  sixth column: FreeTNU knows what it is and has no driver for it.
+  sixth column: Maxx knows what it is and has no driver for it.
 
 The database has **1797 device IDs; for 1480 of them there is a driver here**. The
 other 317 are named as well, at boot, in `/proc/wlandevs` and by `wifi hw ID`, so
@@ -139,7 +139,7 @@ All of OpenBSD's wireless drivers, PCI and USB (`drivers::wlan::PORTED`):
 | Broadcom | bwi bwfm | BCM43xx AirForce, FullMAC PCIe and USB |
 | Others | malo acx pgt upgt atw atu wi an zyd | Marvell 88W8335, TI, Prism, ADMtek, Atmel, WaveLAN, Aironet, ZyDAS |
 
-`rse` (RTL8191SE, RTL8192SE: laptops of 2009 to 2011) was written for FreeTNU, because no
+`rse` (RTL8191SE, RTL8192SE: laptops of 2009 to 2011) was written for Maxx, because no
 other system has a driver that may be used here. It joins as an 802.11g card, up to 54
 Mbit/s, with the encryption done by the processor, and has only met a simulated card
 so far.
@@ -261,9 +261,9 @@ their own (`tools/mkfbsd.py`), loaded when the card is there and no other driver
 
 `gve` has been tried whole, on a simulated card (`tests/qemu/fbsd.txt`): two queues each way,
 60 MB in both directions, four transfers at once, down and up. That is also the test of what
-all of them stand on. `enic` and `axgbe` need FreeBSD's `iflib` besides, of which FreeTNU has
+all of them stand on. `enic` and `axgbe` need FreeBSD's `iflib` besides, of which Maxx has
 a smaller one of its own; that has passed the same test with two other drivers of FreeBSD's
-that use it (for VMware's and an Intel card, which QEMU has; they are not in FreeTNU, as
+that use it (for VMware's and an Intel card, which QEMU has; they are not in Maxx, as
 OpenBSD's serve those cards). The others have been tried only as far as a card that does not answer
 (`tests/qemu/deadnic.txt`): the driver finds it, gives up, and the system goes on. **None has
 met a real card yet.** `NAME=off` on the kernel's command line keeps one away.
@@ -288,24 +288,24 @@ Tried with a simulated phone only.
 
 ## Testing without hardware: the `wlansim` radio
 
-Boot the menu entry **"FreeTNU Live (WiFi test radio)"**, or add `wlansim` to
+Boot the menu entry **"Maxx Live (WiFi test radio)"**, or add `wlansim` to
 the kernel command line. It attaches `wlan0`, a simulated radio (like Linux's
 mac80211_hwsim) with a small driver of its own below OpenBSD's net80211, and
 four access points:
 
 | SSID | Channel | Security | Network |
 |---|---|---|---|
-| FreeTNU-WPA2 | 6 | WPA2-PSK/CCMP, passphrase `freetnu-wifi` | 192.168.77.0/24 |
-| FreeTNU-Open | 11 | open | 192.168.78.0/24 |
-| FreeTNU-WPA3 | 1 | WPA3 only, same passphrase: hash to element, asks for a token first, sends forged deauthentications | 192.168.79.0/24 |
-| FreeTNU-Mixed | 3 | WPA2 and WPA3 (hunting and pecking), same passphrase | 192.168.80.0/24 |
+| Maxx-WPA2 | 6 | WPA2-PSK/CCMP, passphrase `freetnu-wifi` | 192.168.77.0/24 |
+| Maxx-Open | 11 | open | 192.168.78.0/24 |
+| Maxx-WPA3 | 1 | WPA3 only, same passphrase: hash to element, asks for a token first, sends forged deauthentications | 192.168.79.0/24 |
+| Maxx-Mixed | 3 | WPA2 and WPA3 (hunting and pecking), same passphrase | 192.168.80.0/24 |
 
 Each AP has the other half of SAE and of the 4-way handshake, which shares no
 code with OpenBSD's, serves DHCP and answers ARP, ping and UDP echo (port 7):
 
 ```
 wifi scan
-wifi connect FreeTNU-WPA2          # passphrase: freetnu-wifi
+wifi connect Maxx-WPA2          # passphrase: freetnu-wifi
 ping 192.168.77.1
 ```
 

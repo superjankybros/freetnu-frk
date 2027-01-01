@@ -1,12 +1,12 @@
 # Minimal, server, desktop: what a system is set up as
 
-There is one FreeTNU. The three ISO editions differ only in what is installed
+There is one Maxx. The three ISO editions differ only in what is installed
 on top of the base system, and `tnu-setup` turns any of them into any other,
 on the running system, without reinstalling.
 
 | Profile | What it adds |
 |---|---|
-| `minimal` | nothing: text console, `tpkg`, Wi-Fi, installer |
+| `minimal` | Sway and Foot, `tpkg`, Wi-Fi, installer |
 | `server` | administration tools, scheduled jobs, log rotation, and the **roles** you choose |
 | `desktop` | KDE Plasma on Wayland, SDDM and the **applications** you choose |
 
@@ -14,7 +14,7 @@ on the running system, without reinstalling.
 sudo tnu-setup                          # menus
 sudo tnu-setup server --roles ssh,web   # the same without questions: add -y
 sudo tnu-setup desktop --apps mpv
-sudo tnu-setup minimal                  # text console again
+sudo tnu-setup minimal                  # Sway and Foot again
 tnu-setup status                        # what this system is now
 tnu-setup list                          # everything there is to choose
 ```

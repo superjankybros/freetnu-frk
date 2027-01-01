@@ -1,6 +1,6 @@
 [Service]
 Description=Login prompt on tty0
 Type=simple
-Exec=/sbin/login
+Exec=/sbin/login --live-autologin
 Restart=always
 Foreground=yes

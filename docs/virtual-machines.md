@@ -1,15 +1,15 @@
-# FreeTNU in virtual machines
+# Maxx in virtual machines
 
-FreeTNU runs as a guest of KVM/QEMU (libvirt, Proxmox, OpenStack and the
+Maxx runs as a guest of KVM/QEMU (libvirt, Proxmox, OpenStack and the
 clouds built on them) with paravirtual VirtIO devices only: no emulated SATA
 controller or Intel network card is needed to install it or to boot it.
 
 Guests with a 64-bit ARM processor, on a Mac for example, need the images for
-ARM: [FreeTNU on 64-bit ARM](arm64.md) has the command.
+ARM: [Maxx on 64-bit ARM](arm64.md) has the command.
 
 ## Devices
 
-| Device | PCI ID | In FreeTNU |
+| Device | PCI ID | In Maxx |
 |---|---|---|
 | virtio-blk | 1af4:1001, 1af4:1042 | `/dev/vda`, `/dev/vdb`…, partitions `/dev/vda1`… (major 254, 16 minors a disk) |
 | virtio-scsi | 1af4:1004, 1af4:1048 | disks as `/dev/sda`, `/dev/sdb`… (kind `SCSI` in `lsblk` and the installer) |
@@ -44,7 +44,7 @@ kernel log says which was used: `dmesg | grep -E 'vt(blk|scsi|net|rng|gpu)'`.
   resets the device; I/O after that works again if the host does.
 
 Linux gives virtio-blk whatever dynamic major number is free, usually 254 or
-252. FreeTNU always uses 254.
+252. Maxx always uses 254.
 
 ### virtio-scsi
 
@@ -62,7 +62,7 @@ OpenStack images with `hw_scsi_model=virtio-scsi`.
 - MTU from the host when it dictates one below 1500 (VIRTIO_NET_F_MTU; cloud
   overlay networks).
 - Mergeable receive buffers. No checksum or segmentation offload is
-  negotiated: every packet is checksummed by FreeTNU's own stack.
+  negotiated: every packet is checksummed by Maxx's own stack.
 - One queue pair, polled from the timer tick (1 ms).
 
 ### virtio-rng
@@ -79,7 +79,7 @@ qemu-system-x86_64 -M q35 -accel kvm -cpu host -smp 4 -m 4G \
     -drive file=freetnu.qcow2,if=none,id=disk0 -device virtio-blk-pci,drive=disk0,serial=root \
     -netdev user,id=net0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=net0 \
     -device virtio-rng-pci \
-    -cdrom FreeTNU-<version>-x86_64-server.iso
+    -cdrom Maxx-<version>-x86_64-server.iso
 ```
 
 Install with `sysinstall` (or `sysinstall --auto /dev/vda --user NAME

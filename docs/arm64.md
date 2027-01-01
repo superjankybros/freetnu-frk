@@ -1,6 +1,6 @@
-# FreeTNU on 64-bit ARM
+# Maxx on 64-bit ARM
 
-Since 0.5.20 FreeTNU also exists for 64-bit ARM processors (`aarch64`, from
+Since 0.5.20 Maxx also exists for 64-bit ARM processors (`aarch64`, from
 ARMv8.0 on). It is the same kernel and the same base system, and it runs
 unmodified Linux programs for ARM. There are two editions, `minimal` and
 `server`; a desktop is not ready yet.
@@ -23,7 +23,7 @@ qemu-system-aarch64 -M virt -accel hvf -cpu host -smp 4 -m 4G \
   -device virtio-gpu-pci -device qemu-xhci -device usb-kbd -device usb-tablet \
   -nic user,model=virtio-net-pci -device virtio-rng-pci \
   -drive if=virtio,format=qcow2,file=freetnu.qcow2 \
-  -drive if=virtio,format=raw,readonly=on,file=FreeTNU-<version>-aarch64-server.iso
+  -drive if=virtio,format=raw,readonly=on,file=Maxx-<version>-aarch64-server.iso
 ```
 
 Log in as `liveuser` (no password) or `root` (password `freetnu`), and install
@@ -55,7 +55,7 @@ What is missing, and which computers that leaves out:
 
 - **Devices that are not on PCI.** The USB controller, the SD card and the
   network port of a **Raspberry Pi** are parts of the chip, and its PCI devices
-  do not see the caches of the processor. FreeTNU has no driver for them yet.
+  do not see the caches of the processor. Maxx has no driver for them yet.
 - **Laptops with Snapdragon processors** have their keyboard, touchpad and USB
   behind controllers of the chip, too. The screen and an NVMe disk are what
   could work on one now.
@@ -82,7 +82,7 @@ registers, and the target for the programs.
 ```bash
 rustup component add rust-src
 rustup target add aarch64-unknown-none
-make iso-arm                    # build/FreeTNU-<version>-aarch64-minimal.iso
+make iso-arm                    # build/Maxx-<version>-aarch64-minimal.iso
 make iso-arm EDITION=server
 ```
 

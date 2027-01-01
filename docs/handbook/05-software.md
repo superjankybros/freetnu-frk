@@ -39,7 +39,7 @@ A double click starts an AppImage. In a terminal make it executable and run it:
     ./Program.AppImage
 
 The desktop edition is ready for them; elsewhere `sudo tpkg install appimage`.
-FreeTNU unpacks an AppImage the first time and keeps the copy in
+Maxx unpacks an AppImage the first time and keeps the copy in
 `~/.cache/appimage`; `appimage-run --clean` deletes the copies.
 
 ## Programs for other distributions
@@ -47,7 +47,7 @@ FreeTNU unpacks an AppImage the first time and keeps the copy in
 Programs built with glibc run after `sudo tpkg install glibc-runtime`.
 
 For software that wants a whole distribution around it there is *tuxjail*. It
-puts Ubuntu or Alpine into a directory and runs its programs on the FreeTNU
+puts Ubuntu or Alpine into a directory and runs its programs on the Maxx
 kernel, without a virtual machine:
 
     sudo tpkg install tuxjail

@@ -1,7 +1,7 @@
 # Editions, installers and drivers: the interface contract
 
 One installation engine (`sysinstall`), two front ends (its own text UI,
-Calamares on the desktop), one tool that turns any FreeTNU system into a
+Calamares on the desktop), one tool that turns any Maxx system into a
 desktop or a server (`tnu-setup`). This file is the contract between them.
 
 ## Principles
@@ -14,7 +14,7 @@ desktop or a server (`tnu-setup`). This file is the contract between them.
 * **Data, not code.** Profiles, roles and applications are files in
   /usr/share/freetnu; tools/build_rootfs.py and the installed tools read the
   same files.
-* **Honest hardware support.** What cannot work on FreeTNU is shown with the
+* **Honest hardware support.** What cannot work on Maxx is shown with the
   reason and cannot be selected.
 * Everything can be re-run (idempotent) and works offline as far as possible.
 
@@ -110,7 +110,7 @@ stdout may be a regular file: flush after every line.
 `sysinstall --list --tsv`: `dev bytes sector kind model usable(yes|no) reason parts serial place least`.
 With `--places` the lines after a disk are the places beside what is on it: `place` is the value for the
 configuration (`shrink:/dev/sda3` still needs `:SIZE`), `bytes` what is there or can be had, `least` what
-FreeTNU needs. For the disk itself `place` is empty.
+Maxx needs. For the disk itself `place` is empty.
 (tab separated; `parts`: comma separated list of what is on the disk now;
 `serial`: `-` when unknown). An unchanged disk always gives the same line: the
 graphical installer lists again just before it starts and stops if it differs.

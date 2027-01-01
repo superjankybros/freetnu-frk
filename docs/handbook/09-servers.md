@@ -2,7 +2,7 @@
 
     sudo tnu-setup server --roles ssh,web
 
-makes any FreeTNU a server, and the server edition asks for the roles during
+makes any Maxx a server, and the server edition asks for the roles during
 installation. A role installs its packages, configures and starts them, and
 opens the ports in the firewall if that is on.
 
@@ -44,7 +44,7 @@ again. A certificate, once the name of the server points to it:
    edition did not do it. It lets work go on longer before the next task gets
    its turn.
 4. Keep it up to date, and have a backup elsewhere.
-5. Read `security(7)`: it says what FreeTNU protects, and what it does not.
+5. Read `security(7)`: it says what Maxx protects, and what it does not.
 
 ## What to know
 
@@ -83,4 +83,4 @@ sudo docker run --rm alpine:3.21 echo hello
 
 The rules of `nftables` and `iptables` are those of
 Linux; the ones you add last until the next start. The firewall of
-FreeTNU itself is [`tnufw`](06-networking.md).
+Maxx itself is [`tnufw`](06-networking.md).

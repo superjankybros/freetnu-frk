@@ -55,7 +55,7 @@ fn main() -> i32 {
     let mut name = fs::basename(&args[0]).to_string();
     if name == "coreutils" {
         if args.len() < 2 || args[1] == "--list" || args[1] == "--help" {
-            println!("FreeTNU coreutils 0.1.0 — multi-call binary\n\nUtilities:");
+            println!("Mx coreutils 0.1.0 — multi-call binary\n\nUtilities:");
             let names: Vec<&str> = UTILS.iter().map(|u| u.0).collect();
             for chunk in names.chunks(10) { println!("  {}", chunk.join(" ")); }
             return 0;
@@ -436,7 +436,7 @@ fn uname(a: &[String]) -> i32 {
     if all || o.has('r') { parts.push(u.release.clone()); }
     if all || o.has('v') { parts.push(u.version.clone()); }
     if all || o.has('m') || o.has('p') { parts.push(u.machine.clone()); }
-    if all || o.has('o') { parts.push(String::from("FreeTNU")); }
+    if all || o.has('o') { parts.push(String::from("MaXX-tnu")); }
     println!("{}", parts.join(" "));
     0
 }
@@ -854,7 +854,7 @@ fn fetch(_: &[String]) -> i32 {
     let u = sys::uname();
     let si = sys::sysinfo();
     let os = fs::read_to_string("/etc/os-release").unwrap_or_default();
-    let pretty = os.lines().find_map(|l| l.strip_prefix("PRETTY_NAME=")).map(|s| s.trim_matches('"').to_string()).unwrap_or(String::from("FreeTNU"));
+    let pretty = os.lines().find_map(|l| l.strip_prefix("PRETTY_NAME=")).map(|s| s.trim_matches('"').to_string()).unwrap_or(String::from("Maxx"));
     let cpu = fs::read_to_string("/proc/cpuinfo").unwrap_or_default().lines().find_map(|l| l.strip_prefix("model name\t: ").map(String::from)).unwrap_or_default();
     let user = users::name_of(sys::geteuid());
     let pkgs = fs::read_dir("/var/tpkg/installed").map(|v| v.len()).unwrap_or(0);

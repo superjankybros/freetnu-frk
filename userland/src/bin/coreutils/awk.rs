@@ -835,7 +835,7 @@ pub fn main(a: &[String]) -> i32 {
     while i < a.len() && a[i].starts_with('-') && a[i].len() > 1 {
         let w = &a[i];
         if w == "--" { i += 1; break; }
-        if w == "--version" || w == "-version" { println!("awk (FreeTNU) 1.0"); return 0; }
+        if w == "--version" || w == "-version" { println!("awk (Maxx) 1.0"); return 0; }
         let k = w.chars().nth(1).unwrap();
         if !"Fvf".contains(k) { eprintln!("awk: {}: no such option", w); return 2; }
         let v = if w.len() > 2 { w[2..].to_string() } else { i += 1; match a.get(i) { Some(v) => v.clone(), None => { eprintln!("awk: -{}: value expected", k); return 2; } } };

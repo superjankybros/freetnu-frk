@@ -13,7 +13,7 @@
     sudo tpkg update
     sudo tpkg upgrade
 
-The first command updates FreeTNU itself, the other two the packages. On the
+The first command updates Maxx itself, the other two the packages. On the
 desktop both are in System Settings under **Software Update**.
 [Updates](07-updates.md) explains the difference, and how to go back.
 

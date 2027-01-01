@@ -53,7 +53,7 @@ pub fn all(desktop: bool) -> Vec<Disk> {
             readonly = sys::ioctl(fd, 0x125E, &mut ro as *mut i32 as u64) >= 0 && ro != 0; // BLKROGET
             medium = diskfmt::pread(fd, 32768, 4096).is_ok_and(|s| &s[1..6] == b"CD001" && s[40..72].starts_with(LIVE_LABEL));
             let whole = tnu::disks::signature(fd);
-            if medium { parts.push(String::from("FreeTNU live medium")); }
+            if medium { parts.push(String::from("Mx live medium")); }
             else if !whole.is_empty() && !rows.iter().any(|p| p[3] == "part" && of(f[0], &format!("/dev/{}", p[0]))) { parts.push(format!("whole disk {}", whole)); }
             sys::close(fd);
         }
@@ -67,12 +67,12 @@ pub fn all(desktop: bool) -> Vec<Disk> {
         }
         let mounts: Vec<(String, String)> = mounts.lines().filter_map(|l| { let mut w = l.split_whitespace(); Some((String::from(w.next()?), unescape(w.next()?))) }).filter(|(s, _)| of(f[0], s)).collect();
         let open_on = mapped.iter().find(|(_, on)| on.iter().any(|d| of(f[0], d)));
-        let reason = if root.iter().any(|r| of(f[0], r)) { Some(String::from("FreeTNU is running from this disk")) }
+        let reason = if root.iter().any(|r| of(f[0], r)) { Some(String::from("Maxx is running from this disk")) }
             else if live && medium { Some(String::from("The live system is running from this disk")) }
             else if let Some((_, at)) = mounts.first() { Some(plain(&format!("This disk is in use: it is mounted on {}", at))) }
             else if let Some((n, _)) = open_on { Some(plain(&format!("This disk is in use: {} is open", n))) }
             else if readonly { Some(String::from("This disk is read-only")) }
-            else if bytes < MIN { Some(String::from("Too small: FreeTNU needs at least 2 GiB")) }
+            else if bytes < MIN { Some(String::from("Too small: Maxx needs at least 2 GiB")) }
             else if desktop && bytes < MIN_DESKTOP { Some(String::from("Too small: the desktop needs at least 8 GiB")) }
             else { None };
         let serial = f.get(7).map(|s| plain(s)).filter(|s| !s.is_empty()).unwrap_or_else(|| String::from("-"));

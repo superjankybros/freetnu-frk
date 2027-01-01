@@ -1,6 +1,6 @@
-# Servers on FreeTNU
+# Servers on Maxx
 
-The **server** edition (`FreeTNU-<version>-x86_64-server.iso`) is the minimal
+The **server** edition (`Maxx-<version>-x86_64-server.iso`) is the minimal
 system plus OpenSSH (sshd starts at boot), nginx (installed, not started),
 rsync, tmux, htop, git, nano, cron (cronie), logrotate, bind-tools, jq, ncdu,
 iperf3, sqlite, openssl and wget. Any edition can install the same packages

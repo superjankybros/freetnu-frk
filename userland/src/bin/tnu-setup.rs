@@ -208,7 +208,7 @@ fn menus() -> i32 {
     if !tnu::io::is_tty(0) || !tnu::io::is_tty(1) { return bad("the menus need a terminal"); }
     let pk = Pkgs::load();
     let cur = State::current();
-    let mut t = Tui::new("FreeTNU setup");
+    let mut t = Tui::new("Maxx setup");
     let mut sel = 0;
     let new = loop {
         t.background("Up/Down move  Tab switch  Enter select  Esc back");
@@ -327,7 +327,7 @@ fn firstboot() -> i32 {
 fn title(line: &str) -> String {
     let (k, v) = line.split_once(' ').unwrap_or((line, ""));
     let name = |k: Kind| setup::items(k).into_iter().find(|i| i.id == setup::profile_id(v)).map(|i| i.name).unwrap_or_else(|| String::from(v));
-    match k { "profile" => name(Kind::Profile), "role" => name(Kind::Role), "app" => name(Kind::App), "pkg" => format!("package {}", v), "mirror" => String::from("offline repository"), "src" => String::from("FreeTNU sources"), _ => String::from(line) }
+    match k { "profile" => name(Kind::Profile), "role" => name(Kind::Role), "app" => name(Kind::App), "pkg" => format!("package {}", v), "mirror" => String::from("offline repository"), "src" => String::from("Maxx sources"), _ => String::from(line) }
 }
 
 fn job(line: &str, say: &dyn Fn(&str)) -> Result<Vec<String>, Fail> {

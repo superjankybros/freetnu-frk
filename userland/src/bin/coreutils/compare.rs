@@ -264,7 +264,7 @@ fn magic(d: &[u8], name: &str) -> (String, &'static str) {
     let at = |o: usize, m: &[u8]| d.get(o..o + m.len()) == Some(m);
     if d.is_empty() { return ("empty".into(), "inode/x-empty"); }
     if at(0, b"\x7fELF") { if at(8, b"AI") { return (format!("AppImage type {}, {}", d[10], elf(d).0), "application/vnd.appimage"); } return elf(d); }
-    if at(257, b"ustar") { return if name.ends_with(".tpkg") { ("FreeTNU package".into(), "application/x-tpkg") } else { (if at(257, b"ustar  ") { "POSIX tar archive (GNU)" } else { "POSIX tar archive" }.into(), "application/x-tar") }; }
+    if at(257, b"ustar") { return if name.ends_with(".tpkg") { ("Maxx package".into(), "application/x-tpkg") } else { (if at(257, b"ustar  ") { "POSIX tar archive (GNU)" } else { "POSIX tar archive" }.into(), "application/x-tar") }; }
     if at(0, b"\x89PNG\r\n\x1a\n") { return (format!("PNG image data, {} x {}, {}-bit/{}, {}", be(16, 4), be(20, 4), d.get(24).unwrap_or(&0), match d.get(25) { Some(0) => "grayscale", Some(2) => "color RGB", Some(3) => "colormap", Some(4) => "gray+alpha", _ => "color RGBA" }, if d.get(28) == Some(&1) { "interlaced" } else { "non-interlaced" }), "image/png"); }
     if at(0, b"GIF8") { return (format!("GIF image data, version {}, {} x {}", String::from_utf8_lossy(&d[3..6.min(d.len())]), le(6, 2), le(8, 2)), "image/gif"); }
     if at(0, b"RIFF") { return match d.get(8..12) { Some(b"WEBP") => ("RIFF (little-endian) data, Web/P image".into(), "image/webp"), Some(b"WAVE") => ("RIFF (little-endian) data, WAVE audio".into(), "audio/x-wav"), Some(b"AVI ") => ("RIFF (little-endian) data, AVI".into(), "video/x-msvideo"), _ => ("RIFF (little-endian) data".into(), "application/octet-stream") }; }

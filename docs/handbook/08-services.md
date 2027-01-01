@@ -58,7 +58,7 @@ The server edition has it already, with the directories `/etc/periodic/daily`,
 
     sudo tnu-setup desktop                        # make this a desktop
     sudo tnu-setup server --roles ssh,web         # make it a server
-    sudo tnu-setup minimal                        # back to the console
+    sudo tnu-setup minimal                        # back to Sway and Foot
     sudo tnu-setup app add libreoffice            # an application
     tnu-setup list                                # all there is
 

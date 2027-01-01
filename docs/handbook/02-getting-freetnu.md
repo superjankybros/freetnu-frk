@@ -1,4 +1,4 @@
-# Getting FreeTNU
+# Getting Maxx
 
 ## What you need
 
@@ -24,14 +24,14 @@ Next to them is `SHA256SUMS`. Check that your download is complete:
 Everything on the stick is lost. Find its name first, and look twice: these
 commands overwrite the disk they are given without asking.
 
-On Linux and FreeTNU, with the name that `lsblk` shows:
+On Linux and Maxx, with the name that `lsblk` shows:
 
-    sudo dd if=FreeTNU-VERSION-x86_64-kde-desktop.iso of=/dev/sdX bs=4M status=progress
+    sudo dd if=Maxx-VERSION-x86_64-kde-desktop.iso of=/dev/sdX bs=4M status=progress
 
 On macOS, with the number that `diskutil list` shows:
 
     diskutil unmountDisk /dev/diskN
-    sudo dd if=FreeTNU-VERSION-x86_64-kde-desktop.iso of=/dev/rdiskN bs=4m
+    sudo dd if=Maxx-VERSION-x86_64-kde-desktop.iso of=/dev/rdiskN bs=4m
 
 On Windows, use a program such as Rufus in its "DD image" mode.
 
@@ -40,7 +40,7 @@ On Windows, use a program such as Rufus in its "DD image" mode.
 1. In the firmware settings of the computer, turn **Secure Boot** off. The disk
    controller may be set to AHCI, RST or VMD.
 2. Choose the stick in the boot menu of the firmware, often F12, F11, F8 or Esc.
-3. The FreeTNU menu waits three seconds and starts the first entry.
+3. The Maxx menu waits three seconds and starts the first entry.
 
 The desktop appears by itself. On the other editions, log in as `liveuser`,
 who has no password, or as `root` with the password `freetnu`.
@@ -67,9 +67,9 @@ The menu has other entries for difficult cases:
     qemu-system-x86_64 -M q35 -accel kvm -cpu host -smp 4 -m 8G \
         -drive file=disk.qcow2,if=virtio -nic user,model=virtio \
         -device qemu-xhci -device usb-tablet \
-        -cdrom FreeTNU-VERSION-x86_64-kde-desktop.iso
+        -cdrom Maxx-VERSION-x86_64-kde-desktop.iso
 
 Create the disk with `qemu-img create -f qcow2 disk.qcow2 30G`. In libvirt,
-Proxmox and virt-manager choose VirtIO for disk and network. FreeTNU has no
+Proxmox and virt-manager choose VirtIO for disk and network. Maxx has no
 drivers for the special devices of VMware, Hyper-V and Xen: choose SATA or
 NVMe disks, and an Intel E1000e network card there.

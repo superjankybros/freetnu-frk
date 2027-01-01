@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FreeTNU</title>
-<meta name="description" content="FreeTNU is a free operating system for PCs. Its own kernel, written in Rust, runs unmodified Linux programs.">
-<meta property="og:title" content="FreeTNU"><meta property="og:description" content="An operating system with its own kernel that runs Linux programs."><meta property="og:image" content="@SITE@/img/kde-installer.png">
+<title>Maxx</title>
+<meta name="description" content="Maxx is a free operating system for PCs. Its own kernel, written in Rust, runs unmodified Linux programs.">
+<meta property="og:title" content="Maxx"><meta property="og:description" content="An operating system with its own kernel that runs Linux programs."><meta property="og:image" content="@SITE@/img/kde-installer.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
-<nav><a class="name" href="./">FreeTNU</a><a href="#download">Download</a><a href="#hardware">Hardware</a><a href="docs/">Documentation</a><a href="man/">Manual</a><a href="@REPO@">Source</a></nav>
+<nav><a class="name" href="./">Maxx</a><a href="#download">Download</a><a href="#hardware">Hardware</a><a href="docs/">Documentation</a><a href="man/">Manual</a><a href="@REPO@">Source</a></nav>
 
 <header class="band hero"><div class="in"><div>
 <h1>An operating system with its own kernel that runs Linux programs</h1>
-<p>FreeTNU is not a Linux distribution. The kernel is written from scratch in Rust and answers the same system calls as Linux, so KDE Plasma, Firefox, Python or nginx run on it as they are.</p>
+<p>Maxx is not a Linux distribution. The kernel is written from scratch in Rust and answers the same system calls as Linux, so KDE Plasma, Firefox, Python or nginx run on it as they are.</p>
 <div class="go"><a href="#download">Download @VERSION@</a><a href="docs/">Read the documentation</a></div>
 </div>
-<svg viewBox="0 0 640 610" role="img" aria-label="Three stacked layers: Linux programs on top, the FreeTNU base system in the middle, the FreeTNU kernel below">
+<svg viewBox="0 0 640 610" role="img" aria-label="Three stacked layers: Linux programs on top, the Maxx base system in the middle, the Maxx kernel below">
 <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9e3ff"/><stop offset="1" stop-color="#6cc4fb"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#86a9ff"/><stop offset="1" stop-color="#5f86f2"/></linearGradient><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9a7ff"/><stop offset="1" stop-color="#a67cec"/></linearGradient></defs>
 <path d="M320 330 640 490 320 650 0 490Z" fill="#0b1a66" opacity=".35"/>
 <g><path d="M20 390v52l300 150 300-150v-52Z" fill="#7a51bd"/><path d="M320 540v52l300-150v-52Z" fill="#6540a3"/><path d="M320 240 620 390 320 540 20 390Z" fill="url(#c)"/></g>
@@ -30,27 +30,27 @@
 <section class="band" id="download"><div class="in split">
 <div><h2>Download @VERSION@</h2></div>
 <div class="rule"><table class="stack"><thead><tr><th>Edition</th><th>What is in it</th><th>Size</th><th>Image</th></tr></thead><tbody>
-<tr><td>Desktop</td><td>KDE Plasma 6 on Wayland, Firefox, sound, a graphical installer</td><td class="num">@SIZE_KDE@</td><td><a href="@DL@/FreeTNU-@VERSION@-x86_64-kde-desktop.iso">kde-desktop.iso</a></td></tr>
-<tr><td>Server</td><td>OpenSSH, nginx, git, tmux, cron; roles for web, database and mail</td><td class="num">@SIZE_SERVER@</td><td><a href="@DL@/FreeTNU-@VERSION@-x86_64-server.iso">server.iso</a></td></tr>
-<tr><td>Minimal</td><td>The text console, the package manager, Wi-Fi; build on it what you want</td><td class="num">@SIZE_MINIMAL@</td><td><a href="@DL@/FreeTNU-@VERSION@-x86_64-minimal.iso">minimal.iso</a></td></tr>
+<tr><td>Desktop</td><td>KDE Plasma 6 on Wayland, Firefox, sound, a graphical installer</td><td class="num">@SIZE_KDE@</td><td><a href="@DL@/Maxx-@VERSION@-x86_64-kde-desktop.iso">kde-desktop.iso</a></td></tr>
+<tr><td>Server</td><td>OpenSSH, nginx, git, tmux, cron; roles for web, database and mail</td><td class="num">@SIZE_SERVER@</td><td><a href="@DL@/Maxx-@VERSION@-x86_64-server.iso">server.iso</a></td></tr>
+<tr><td>Minimal</td><td>The text console, the package manager, Wi-Fi; build on it what you want</td><td class="num">@SIZE_MINIMAL@</td><td><a href="@DL@/Maxx-@VERSION@-x86_64-minimal.iso">minimal.iso</a></td></tr>
 </tbody></table>
 <p style="margin-top:18px"><a href="@DL@/SHA256SUMS">Checksums</a> · <a href="@REPO@/releases/tag/@TAG@">What is new</a> · <a href="@REPO@/releases">Older releases</a></p>
-<p class="dim">For 64-bit PCs with BIOS or UEFI. For 64-bit ARM there are <a href="@DL@/FreeTNU-@VERSION@-aarch64-server.iso">server.iso</a> and <a href="@DL@/FreeTNU-@VERSION@-aarch64-minimal.iso">minimal.iso</a>, new and tried in virtual machines only, on a Mac for example: <a href="@REPO@/blob/main/docs/arm64.md">how, and what is missing</a>. Every image starts a live system: you can look around before you install.</p></div>
+<p class="dim">For 64-bit PCs with BIOS or UEFI. For 64-bit ARM there are <a href="@DL@/Maxx-@VERSION@-aarch64-server.iso">server.iso</a> and <a href="@DL@/Maxx-@VERSION@-aarch64-minimal.iso">minimal.iso</a>, new and tried in virtual machines only, on a Mac for example: <a href="@REPO@/blob/main/docs/arm64.md">how, and what is missing</a>. Every image starts a live system: you can look around before you install.</p></div>
 </div></section>
 
 <section class="band shot"><div class="in"><h2>The desktop is the KDE you know</h2>
 <p style="margin-top:16px">Packages open with a double click, AppImages too. System updates arrive in System Settings, signed, with a snapshot to go back to.</p>
-<img src="img/kde-installer.png" width="1280" height="800" alt="The FreeTNU installer open on the KDE Plasma desktop"></div></section>
+<img src="img/kde-installer.png" width="1280" height="800" alt="The Maxx installer open on the KDE Plasma desktop"></div></section>
 
 <section class="band"><div class="in split"><div><h2>Try it in five minutes</h2></div><ol class="steps rule">
-<li><h3>Write the image to a USB stick</h3>Or start it in a virtual machine. Replace <code>sdX</code> with your stick: everything on it is lost.<pre>sudo dd if=FreeTNU-@VERSION@-x86_64-kde-desktop.iso of=/dev/sdX bs=4M status=progress</pre></li>
+<li><h3>Write the image to a USB stick</h3>Or start it in a virtual machine. Replace <code>sdX</code> with your stick: everything on it is lost.<pre>sudo dd if=Maxx-@VERSION@-x86_64-kde-desktop.iso of=/dev/sdX bs=4M status=progress</pre></li>
 <li><h3>Start the computer from it</h3>Turn Secure Boot off, and set the disks to AHCI. The live user is <code>liveuser</code>, without a password.</li>
-<li><h3>Install</h3>On the desktop, open Install FreeTNU. On the console:<pre>sudo sysinstall</pre></li>
+<li><h3>Install</h3>On the desktop, open Install Maxx. On the console:<pre>sudo sysinstall</pre></li>
 <li><h3>Add what you need</h3>From @PACKAGES@ packages, or another desktop such as Hyprland, i3 or Xfce.<pre>sudo tpkg update
 sudo tpkg install code desktop-install
 sudo desktop-install</pre></li></ol></div></section>
 
-<section class="band" id="hardware" style="padding-top:0"><div class="in split"><div><h2>What works, and what does not yet</h2><p style="margin-top:18px" class="dim">FreeTNU is young. It is tested in virtual machines on every change, and on one laptop. Do not put your only copy of anything on it.</p></div>
+<section class="band" id="hardware" style="padding-top:0"><div class="in split"><div><h2>What works, and what does not yet</h2><p style="margin-top:18px" class="dim">Maxx is young. It is tested in virtual machines on every change, and on one laptop. Do not put your only copy of anything on it.</p></div>
 <div class="rule"><table class="stack"><thead><tr><th>Part</th><th>State</th></tr></thead><tbody>
 <tr><td>Disks</td><td>NVMe, SATA, USB and VirtIO. eMMC and SD cards. Installs to ext4, encrypted if you like; reads and writes ext4, NTFS, FAT and exFAT, reads Btrfs and XFS.</td></tr>
 <tr><td>Network cards</td><td>The PCI and USB Ethernet drivers of OpenBSD, and VirtIO.</td></tr>
@@ -64,7 +64,7 @@ sudo desktop-install</pre></li></ol></div></section>
 </tbody></table></div></div></section>
 
 <section class="band" style="padding-top:0"><div class="in split"><div><h2>Make it yours</h2></div><div class="rule">
-<h3><a href="https://github.com/tnuproject/maketnu">maketnu</a></h3><p>Builds a distribution of your own from FreeTNU: name, packages, files, services. The result is an image that starts and installs.</p>
+<h3><a href="https://github.com/tnuproject/maketnu">maketnu</a></h3><p>Builds a distribution of your own from Maxx: name, packages, files, services. The result is an image that starts and installs.</p>
 <h3><a href="https://github.com/tnuproject/universev2">universev2</a></h3><p>The package repository, with the recipes. Packages and index are signed.</p>
 <h3><a href="docs/">Documentation</a></h3><p>The handbook, in @CHAPTERS@ chapters: installing, the desktop, laptops, servers, updates, what to do when something goes wrong, and what is different from Linux.</p>
 <h3><a href="man/">The manual</a></h3><p>@PAGES@ pages for every command, file format and concept. The same pages are on the system: <code>man intro</code>.</p>

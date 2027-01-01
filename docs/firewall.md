@@ -1,6 +1,6 @@
 # Firewall
 
-FreeTNU has a stateful host firewall: a packet filter in the kernel
+Maxx has a stateful host firewall: a packet filter in the kernel
 (`/proc/net/filter`) and the tool `tnufw` that keeps its configuration in
 `/etc/tnufw.conf`. It filters what arrives **for this machine**, IPv4 and IPv6
 alike. It is off until you enable it.

@@ -577,7 +577,7 @@ fn handle(bus: &mut Bus, st: &mut State, m: &Msg) {
             bus.signal(ROOT, "org.freedesktop.login1.Manager", "PrepareForSleep", "b", &w.b);
         }
         ("org.freedesktop.login1.Manager", "Suspend") | ("org.freedesktop.login1.Manager", "Hibernate") | ("org.freedesktop.login1.Manager", "HybridSleep") => {
-            bus.error(m, "org.freedesktop.login1.SleepVerbNotSupported", "hibernation is not supported on FreeTNU");
+            bus.error(m, "org.freedesktop.login1.SleepVerbNotSupported", "hibernation is not supported on Maxx");
         }
         // ---- Session
         ("org.freedesktop.login1.Session", "TakeControl") => {

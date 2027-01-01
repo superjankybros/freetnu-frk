@@ -45,7 +45,7 @@ use spin::Once;
 pub const RELEASE: &str = env!("FREETNU_RELEASE");
 pub const BUILD: &str = concat!("#1 SMP PREEMPT ", env!("FREETNU_BUILD_DATE"));
 pub const VERSION_STRING: &str = concat!(
-    "FreeTNU version ", env!("FREETNU_RELEASE"), " (", env!("FREETNU_RUSTC"), ") #1 SMP PREEMPT ", env!("FREETNU_BUILD_DATE")
+    "Maxx version ", env!("FREETNU_RELEASE"), " (", env!("FREETNU_RUSTC"), ") #1 SMP PREEMPT ", env!("FREETNU_BUILD_DATE")
 );
 
 static CMDLINE: Once<String> = Once::new();
@@ -90,7 +90,7 @@ extern "C" fn kmain() -> ! {
     pit::set_boot_tsc();
 
     if !limine::BASE_REVISION.supported() {
-        serial::write_str("FreeTNU: bootloader does not support Limine base revision 3\n");
+        serial::write_str("Mx: bootloader does not support Limine base revision 3\n");
         cpu::halt_forever();
     }
 

@@ -1,6 +1,6 @@
 # Laptops
 
-What FreeTNU does with a laptop's own hardware, where the settings are, and
+What Maxx does with a laptop's own hardware, where the settings are, and
 where to look when something is missing. Everything here is in the kernel and
 the base system; the pages in System Settings are Plasma's own.
 

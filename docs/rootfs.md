@@ -1,6 +1,6 @@
 # The installed root filesystem
 
-On an installed FreeTNU system `/` lives on the `FreeTNU` GPT partition as an
+On an installed Maxx system `/` lives on the `FreeTNU` GPT partition as an
 **ext3/ext4** filesystem (ext3 journal plus the ext4 extent format). The kernel mounts it from `root=PARTUUID=...` on the boot
 command line (written by `sysinstall`).
 
@@ -22,11 +22,11 @@ itself (`fs/ext2.rs`, `mkfs`):
 
 `e2fsck`, `debugfs`, `dumpe2fs` and the Linux ext4 driver read it.
 
-**Filesystems made elsewhere.** FreeTNU reads every ext2/ext3/ext4 filesystem
+**Filesystems made elsewhere.** Maxx reads every ext2/ext3/ext4 filesystem
 that does not use compression or an external journal, and writes it: extents,
 64bit, flex_bg, meta_bg, metadata checksums, inline data, orphan lists, huge
 files, and so what a default `mkfs.ext4` creates. Directories
-with an htree index (Linux) are read linearly; when FreeTNU rewrites one it
+with an htree index (Linux) are read linearly; when Maxx rewrites one it
 drops the index (the directory stays valid; `e2fsck -D` rebuilds it).
 
 ## How it works
@@ -92,7 +92,7 @@ drops the index (the directory stays valid; `e2fsck -D` rebuilds it).
 journal size and whether uncommitted changes are pending; `df /`, `mount` and
 `lsblk` show the ext3 root.
 
-## Upgrading from FreeTNU 0.2
+## Upgrading from Maxx 0.2
 
 0.2 kept the root in RAM and saved it as tar images in two slots on the
 partition. When a kernel with ext3 support boots such a partition, it loads the

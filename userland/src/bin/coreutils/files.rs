@@ -26,7 +26,7 @@ impl Args {
             if let Some(l) = w.strip_prefix("--") {
                 let (n, v) = l.split_once('=').map(|(n, v)| (n, Some(v))).unwrap_or((l, None));
                 if n == "help" { println!("usage: {} {}\nSee man {}.", cmd, usage, cmd); tnu::io::flush(); return Err(0); }
-                if n == "version" { println!("{} (FreeTNU) {}", cmd, env!("CARGO_PKG_VERSION")); return Err(0); }
+                if n == "version" { println!("{} (Maxx) {}", cmd, env!("CARGO_PKG_VERSION")); return Err(0); }
                 let mut hits: Vec<&(&str, char)> = long.iter().filter(|x| x.0.trim_end_matches('?') == n).collect();
                 if hits.is_empty() { hits = long.iter().filter(|x| x.0.starts_with(n)).collect(); }
                 if hits.is_empty() || hits.iter().any(|h| h.1 != hits[0].1) { return Err(bad(format!("unknown option --{}", n))); }

@@ -47,7 +47,7 @@ pub fn vscreeninfo() -> Option<[u8; 160]> {
 pub fn fscreeninfo() -> Option<[u8; 80]> {
     let i = info()?;
     let mut b = [0u8; 80];
-    b[..16].copy_from_slice(b"FreeTNU EFI FB\0\0");
+    b[..16].copy_from_slice(b"Maxx EFI FB\0\0\0\0\0");
     b[16..24].copy_from_slice(&(i.phys).to_le_bytes()); // smem_start
     b[24..28].copy_from_slice(&(size(&i) as u32).to_le_bytes()); // smem_len
     b[36..40].copy_from_slice(&2u32.to_le_bytes()); // visual: TRUECOLOR

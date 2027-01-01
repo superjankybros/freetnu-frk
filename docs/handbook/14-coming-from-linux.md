@@ -5,7 +5,7 @@ chapter is about the rest.
 
 ## The same thing under another name
 
-| Linux | FreeTNU |
+| Linux | Maxx |
 |---|---|
 | `apt`, `dnf`, `pacman` | `tpkg` |
 | `apt full-upgrade` to a new release | `tnu-update apply` |
@@ -47,7 +47,7 @@ notice.
 
 - Kubernetes and Docker without root have not been tried ([Podman and Docker](09-servers.md) work);
 - modules for the Linux kernel: VirtualBox as host, ZFS, DKMS;
-- KVM: FreeTNU runs in virtual machines, not as their host;
+- KVM: Maxx runs in virtual machines, not as their host;
 - eBPF beyond filters for sockets and control groups, and perf;
 - the system itself on LVM (on LUKS it can be), and LVM's mirrors, snapshots
   and thin volumes.

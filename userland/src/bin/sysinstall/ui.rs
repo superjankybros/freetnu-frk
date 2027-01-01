@@ -27,7 +27,7 @@ fn pair(a: &str, b: &str) -> (String, String) { (String::from(a), String::from(b
 pub fn run() -> i32 {
     let os = fs::read_to_string("/etc/os-release").unwrap_or_default();
     let ver = os.lines().find_map(|l| l.strip_prefix("VERSION=")).map(|s| s.trim_matches('"').to_string()).unwrap_or_default();
-    let title = format!("FreeTNU {} Installer", ver);
+    let title = format!("Maxx {} Installer", ver);
     let live = State::current();
     let mut c = Config::new();
     c.profile = live.profile.clone();
@@ -109,11 +109,11 @@ impl Ui {
 
     fn welcome(&mut self) -> Go {
         let what = match self.live.profile.as_str() {
-            "desktop" => "This medium installs the KDE Plasma desktop. There is a graphical installer too: \"Install FreeTNU\" on the desktop of the live system. Both do the same work.\n\n",
+            "desktop" => "This medium installs the KDE Plasma desktop. There is a graphical installer too: \"Install Maxx\" on the desktop of the live system. Both do the same work.\n\n",
             "server" => "This medium installs a server: accounts, network, remote access, the services you choose and a firewall.\n\n",
             _ => "This medium installs a small text system, a server or a desktop; what is not on the medium comes from the network.\n\n",
         };
-        let text = format!("Welcome to FreeTNU {}!\n\n{}It takes a whole disk, or comes beside Windows or another system: into free space, or into room that a partition makes. Nothing is written before you confirm the summary at the end.", self.ver, what);
+        let text = format!("Welcome to Maxx {}!\n\n{}It takes a whole disk, or comes beside Windows or another system: into free space, or into room that a partition makes. Nothing is written before you confirm the summary at the end.", self.ver, what);
         match self.msg("Welcome", &text, &["Install", "Shell", "Exit"]) {
             Some(0) => Next,
             Some(1) => {
@@ -135,7 +135,7 @@ impl Ui {
         order.sort_by_key(|p| *p != self.live.profile);
         let items: Vec<(String, String)> = order.iter().filter_map(|id| setup::items(Kind::Profile).into_iter().find(|p| p.id == *id)).map(|p| {
             let here = self.pk.has_all(&p.packages);
-            (p.variant.clone(), format!("{}{}", match p.id.as_str() { "server" => "web, databases, files, backup, SSH", "desktop" => "KDE Plasma with its applications", _ => "text console, everything else later" }, if here || p.id == self.live.profile { String::new() } else { format!(" (downloads {} MB)", p.size) }))
+            (p.variant.clone(), format!("{}{}", match p.id.as_str() { "server" => "web, databases, files, backup, SSH", "desktop" => "KDE Plasma with its applications", _ => "Sway and Foot, everything else later" }, if here || p.id == self.live.profile { String::new() } else { format!(" (downloads {} MB)", p.size) }))
         }).collect();
         let cur = order.iter().position(|p| *p == self.c.profile).unwrap_or(0);
         let net = if setup::has_network() { "The network is up: what is missing on this medium is downloaded now if the memory suffices, or at the first boot." } else { "There is no network now: what is missing on this medium is downloaded at the first boot of the installed system." };
@@ -179,7 +179,7 @@ impl Ui {
         let mut items: Vec<(String, String)> = ds.iter().map(|d| (d.dev.clone(), format!("{:>7}  {} {}{}", util::human_size(d.bytes), d.kind, d.model, if d.reason.is_some() { "  (not usable)" } else { "" }))).collect();
         items.push(pair("Look again", "after a disk was connected"));
         items.push(pair("No disk", "preview: write the configuration to /mnt/target only"));
-        let text = if ds.is_empty() { "No disk was found. FreeTNU can be installed on NVMe, SATA (AHCI), eMMC, SD, USB and VirtIO disks. If the disk of this computer is missing, set the SATA mode to AHCI in the firmware setup and switch off RAID, Intel RST and VMD." } else { "Disk to install on. What happens to the things on it is the next question." };
+        let text = if ds.is_empty() { "No disk was found. Maxx can be installed on NVMe, SATA (AHCI), eMMC, SD, USB and VirtIO disks. If the disk of this computer is missing, set the SATA mode to AHCI in the firmware setup and switch off RAID, Intel RST and VMD." } else { "Disk to install on. What happens to the things on it is the next question." };
         // the first one that can be used, or the one that was chosen before
         let cur = if self.c.preview() { ds.len() + 1 } else { ds.iter().position(|d| d.dev == self.c.disk).or_else(|| ds.iter().position(|d| d.reason.is_none())).unwrap_or(0) };
         let Some(i) = self.t.menu("Disk", text, &items, cur) else { return Back };
@@ -213,7 +213,7 @@ impl Ui {
         let x = tnu::disks::find(&d.dev).ok()?;
         let Ok(Some(t)) = &x.table else { return None };
         if x.parts.is_empty() { return None; }
-        if t.kind != tnu::parts::Kind::Gpt { return (self.msg("Disk", &format!("{} has an old partition table (MBR). FreeTNU can only take the whole disk: what is on it would be lost.", d.dev), &["Go on", "Back"]) != Some(0)).then_some(Stay); }
+        if t.kind != tnu::parts::Kind::Gpt { return (self.msg("Disk", &format!("{} has an old partition table (MBR). Maxx can only take the whole disk: what is on it would be lost.", d.dev), &["Go on", "Back"]) != Some(0)).then_some(Stay); }
         let need = engine::needed();
         let mib = 1u64 << 20;
         let free: Vec<(u64, u64)> = t.free().into_iter().map(|(a, n, _)| (a * d.ss, n * d.ss)).filter(|f| f.1 >= need).collect();
@@ -229,7 +229,7 @@ impl Ui {
         if let Some(f) = free.get(i) { self.c.place = Place::Free(Some(f.0 / mib)); return Some(Next); }
         // the EFI partition and the small ones of the firmware are not worth a question
         let (cut, big): (bool, Vec<&tnu::disks::Part>) = (i == free.len(), x.parts.iter().filter(|p| p.bytes >= need && !p.what.starts_with("EFI")).collect());
-        if big.is_empty() { self.say("Disk", &format!("No partition is large enough: FreeTNU needs {}.", util::human_size(need))); return Some(Stay); }
+        if big.is_empty() { self.say("Disk", &format!("No partition is large enough: Maxx needs {}.", util::human_size(need))); return Some(Stay); }
         let items: Vec<(String, String)> = big.iter().map(|p| (p.dev.clone(), format!("{:>6} {:<8} {}", util::human_size(p.bytes), p.fs, if p.name.is_empty() { p.what } else { &p.name }))).collect();
         self.t.background(FOOT);
         let k = self.t.menu(if cut { "Make room" } else { "Replace a partition" }, if cut { "Which partition gives some of its space?" } else { "Which partition goes? Everything on it will be lost." }, &items, 0);
@@ -240,10 +240,10 @@ impl Ui {
         let least = tnu::disks::least(p);
         self.t.background(FOOT);
         let most = match least { Ok(m) => p.bytes.saturating_sub(m) / mib * mib, Err(e) => { let mut e = e; if let Some(c) = e.get(..1) { let u = c.to_ascii_uppercase(); e.replace_range(..1, &u); } self.say("Make room", &format!("{}.", e.trim_end_matches('.'))); return Some(Stay); } };
-        if most < need { self.say("Make room", &format!("{} can give {}, and FreeTNU needs {}. Delete or move something first.", p.dev, util::human_size(most), util::human_size(need))); return Some(Stay); }
+        if most < need { self.say("Make room", &format!("{} can give {}, and Maxx needs {}. Delete or move something first.", p.dev, util::human_size(most), util::human_size(need))); return Some(Stay); }
         // half of what is free there, unless that is too little
         let mut v = format!("{}G", (most / 2).max(need).div_ceil(1 << 30).min(most >> 30).max(1));
-        let mut text = format!("{} can give up to {}. How much does FreeTNU get (at least {})?", p.dev, util::human_size(most), util::human_size(need));
+        let mut text = format!("{} can give up to {}. How much does Maxx get (at least {})?", p.dev, util::human_size(most), util::human_size(need));
         loop {
             self.t.background(FOOT);
             let Some(a) = self.t.input("Make room", &text, &v, false) else { return Some(Stay) };
@@ -256,16 +256,16 @@ impl Ui {
     fn fate(&self) -> (String, String) {
         let d = &self.c.disk;
         match &self.c.place {
-            Place::Disk => (format!("{}, WILL BE ERASED", d), format!("{} is erased now and FreeTNU is installed on it. This cannot be undone.", d)),
-            Place::Free(_) => (format!("{}, in the free space", d), format!("FreeTNU is installed into the free space of {}. The partitions that are there stay as they are.", d)),
-            Place::Part(p) => (format!("{} WILL BE ERASED", p), format!("{} and everything on it is erased now, and FreeTNU is installed in its place. This cannot be undone. The other partitions stay as they are.", p)),
+            Place::Disk => (format!("{}, WILL BE ERASED", d), format!("{} is erased now and Maxx is installed on it. This cannot be undone.", d)),
+            Place::Free(_) => (format!("{}, in the free space", d), format!("Maxx is installed into the free space of {}. The partitions that are there stay as they are.", d)),
+            Place::Part(p) => (format!("{} WILL BE ERASED", p), format!("{} and everything on it is erased now, and Maxx is installed in its place. This cannot be undone. The other partitions stay as they are.", p)),
             Place::Shrink(p, n) => (format!("{} from {}", util::human_size(*n), p), format!("{} gets {} smaller now; what is on it is moved together and stays. This can take long. Have a copy of important files, connect the charger, and do not switch the computer off.", p, util::human_size(*n))),
         }
     }
 
     fn boot(&mut self) -> Go {
         let items = [pair("UEFI and BIOS", "starts on every PC, also if the disk moves to another one"), pair("UEFI only", "without the 1 MiB partition for BIOS boot")];
-        match self.t.menu("Partitions and boot", &format!("{} gets a new GPT partition table: a boot partition (FAT32, 300 MiB or more) and FreeTNU's root partition with the rest.", self.c.disk), &items, !self.c.bios as usize) {
+        match self.t.menu("Partitions and boot", &format!("{} gets a new GPT partition table: a boot partition (FAT32, 300 MiB or more) and Maxx's root partition with the rest.", self.c.disk), &items, !self.c.bios as usize) {
             Some(i) => { self.c.bios = i == 0; Next } None => Back,
         }
     }
@@ -480,7 +480,7 @@ impl Ui {
 
     fn graphics(&mut self) -> Go {
         let rows = self.graphics_rows();
-        let items: Vec<(String, String)> = rows.iter().map(|r| pair(&r[4], match r[5].as_str() { "recommended" => "recommended", "available" => "possible", _ => "not possible on FreeTNU" })).collect();
+        let items: Vec<(String, String)> = rows.iter().map(|r| pair(&r[4], match r[5].as_str() { "recommended" => "recommended", "available" => "possible", _ => "not possible on Maxx" })).collect();
         let cur = rows.iter().position(|r| r[3] == self.c.gpu_driver).or_else(|| rows.iter().position(|r| r[5] == "recommended")).unwrap_or(0);
         let Some(i) = self.t.menu("Graphics", &format!("Driver for {} {}:", rows[0][1], rows[0][2]), &items, cur) else { return Back };
         if rows[i][5] == "unsupported" { let why = rows[i][7].clone(); self.say("Graphics", &format!("This driver cannot be used.\n\n{}", why)); return Stay; }
@@ -584,7 +584,7 @@ impl Ui {
         let mut c = [
             Check::new("Look for updates at every boot", "", "Says at the login when there is a new version; it is installed with: sudo tnu-update apply", self.c.updates),
             Check::new("Offline package repository", "several GB", "Every package in /var/tpkg/repo, downloaded in the background from the first boot on", self.c.repo),
-            Check::new("FreeTNU sources", "", "Kernel, programs and tools in /usr/src/freetnu, downloaded at the first boot", self.c.src),
+            Check::new("Maxx sources", "", "Kernel, programs and tools in /usr/src/freetnu, downloaded at the first boot", self.c.src),
         ];
         self.t.background(FOOT_LIST);
         if !self.t.checklist("Updates and extras", "Optional:", &mut c) { return Back; }
@@ -657,7 +657,7 @@ impl Ui {
             return Quit(0);
         }
         let text = self.result(&d);
-        let k = self.msg("FreeTNU is installed", &text, &["Reboot", "Shell", "Exit"]);
+        let k = self.msg("Maxx is installed", &text, &["Reboot", "Shell", "Exit"]);
         if k == Some(0) { let _ = fs::append("/run/bootd/control", b"reboot\n"); }
         if k == Some(1) { self.t.end(); println!("Type 'exit' to leave the installer."); process::run(&["/bin/tsh"]); }
         Quit(0)

@@ -17,7 +17,7 @@ fn tty_name() -> String {
 
 fn issue() {
     let u = sys::uname();
-    let text = fs::read_to_string("/etc/issue").unwrap_or_else(|_| String::from("FreeTNU \\r (\\l)\n"));
+    let text = fs::read_to_string("/etc/issue").unwrap_or_else(|_| String::from("Mx \\r (\\l)\n"));
     let text = text.replace("\\n", &u.nodename).replace("\\r", &u.release).replace("\\m", &u.machine)
         .replace("\\s", &u.sysname).replace("\\l", &tty_name());
     print!("{}", text);
@@ -33,14 +33,18 @@ fn pending() {
 
 fn main() -> i32 {
     term::cooked();
-    println!();
-    issue();
+    let live_autologin = tnu::env::args().into_iter().skip(1).any(|arg| arg == "--live-autologin") && fs::exists("/etc/freetnu/live");
+    if !live_autologin { println!(); issue(); }
     loop {
         let host = sys::uname().nodename;
-        print!("{} login: ", host);
-        tnu::io::flush();
-        let Some(name) = tnu::io::read_line_stdin() else { sys::sleep_ms(500); continue };
-        let name = name.trim().to_string();
+        let name = if live_autologin {
+            tnu::setup::live_user()
+        } else {
+            print!("{} login: ", host);
+            tnu::io::flush();
+            let Some(name) = tnu::io::read_line_stdin() else { sys::sleep_ms(500); continue };
+            name.trim().to_string()
+        };
         if name.is_empty() { pending(); continue; }
         let user = users::by_name(&name);
         let ok = match &user {
@@ -70,7 +74,7 @@ fn main() -> i32 {
         let path = "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/sbin:/usr/bin:/bin:/apps/.bin";
         let env = vec![
             format!("HOME={}", u.home), format!("USER={}", u.name), format!("LOGNAME={}", u.name),
-            format!("SHELL={}", u.shell), String::from(path), String::from(if fs::exists("/etc/terminfo/f/freetnu") || fs::exists("/usr/share/terminfo/f/freetnu") { "TERM=freetnu" } else { "TERM=linux" }), format!("LANG={}", tnu::env::system_lang()),
+            format!("SHELL={}", u.shell), format!("TTY={}", tty_name()), String::from(path), String::from(if fs::exists("/etc/terminfo/f/freetnu") || fs::exists("/usr/share/terminfo/f/freetnu") { "TERM=freetnu" } else { "TERM=linux" }), format!("LANG={}", tnu::env::system_lang()),
         ];
         let argv0 = format!("-{}", fs::basename(&u.shell));
         let r = sys::execve(&u.shell, &[&argv0], &env);

@@ -1,9 +1,9 @@
 # Building and taking part
 
-## Your own FreeTNU
+## Your own Maxx
 
 `maketnu` makes an image from a directory that says what goes in: name,
-packages, files, services. It runs on any FreeTNU:
+packages, files, services. It runs on any Maxx:
 
     sudo tpkg install maketnu
     maketnu init mysystem           # a copy of an example, to change
@@ -32,7 +32,7 @@ What is where:
 
 ## Testing
 
-    python3 tools/vm.py start build/FreeTNU-VERSION-x86_64-minimal.iso
+    python3 tools/vm.py start build/Maxx-VERSION-x86_64-minimal.iso
     python3 tools/vm.py wait "login:" 60
     python3 tools/vm.py login
     python3 tools/vm.py run "uname -a" 10

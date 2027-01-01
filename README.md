@@ -1,6 +1,6 @@
 <div align="center">
 
-# FreeTNU
+# Maxx
 
 **A Unix-like operating system for x86_64 and 64-bit ARM, written from scratch in Rust.**
 
@@ -22,7 +22,7 @@ run on it, from `bash` and `curl` to KDE Plasma 6 and Firefox.
 [Building](#building-from-source) ·
 [Roadmap](ROADMAP.md)
 
-<img src="docs/screenshots/kde-installer.png" alt="The FreeTNU installer on the KDE Plasma 6 desktop" width="80%">
+<img src="docs/screenshots/kde-installer.png" alt="The Maxx installer on the KDE Plasma 6 desktop" width="80%">
 
 </div>
 
@@ -46,28 +46,28 @@ run on it, from `bash` and `curl` to KDE Plasma 6 and Firefox.
 
 1. **Download** an ISO from the
    [releases page](https://github.com/tnuproject/freetnu/releases). Every
-   release comes in three editions, named `FreeTNU-<version>-x86_64-<edition>.iso`:
+   release comes in three editions, named `Maxx-<version>-x86_64-<edition>.iso`:
 
    | Edition | What it has | Size |
    |---|---|---|
-   | `minimal` | the base system: text console, `tpkg`, Wi-Fi, installer | ~50 MB |
+  | `minimal` | the base system: Sway, Foot, `tpkg`, Wi-Fi, installer | varies |
    | `server` | minimal + OpenSSH (sshd on at boot), nginx, rsync, tmux, htop, git, cron… | ~120 MB |
    | `kde-desktop` | minimal + KDE Plasma on Wayland, SDDM, Firefox, PipeWire, graphical installer | ~1 GB |
 
    They are hybrid BIOS/UEFI images. For 64-bit ARM (new, UEFI only) there are
-   `minimal` and `server`, `FreeTNU-<version>-aarch64-<edition>.iso`: see
-   [FreeTNU on ARM](docs/arm64.md).
+   `minimal` and `server`, `Maxx-<version>-aarch64-<edition>.iso`: see
+   [Maxx on ARM](docs/arm64.md).
 2. **Write it to a USB stick.** On macOS use `/dev/rdiskN` (find it with
    `diskutil list`). Turn Secure Boot off in the firmware.
    ```bash
-   sudo dd if=FreeTNU-<version>-x86_64-<edition>.iso of=/dev/sdX bs=4M status=progress && sync
+   sudo dd if=Maxx-<version>-x86_64-<edition>.iso of=/dev/sdX bs=4M status=progress && sync
    ```
    On Windows use a program that writes the image as it is and checks it
    afterwards, such as balenaEtcher (in Rufus choose "DD Image mode"). A
    download with the right SHA-256 says nothing about the stick: this compares
    what is really on it and prints nothing when it is the same.
    ```bash
-   sudo cmp -n "$(stat -c %s FreeTNU-<version>-x86_64-<edition>.iso)" FreeTNU-<version>-x86_64-<edition>.iso /dev/sdX
+   sudo cmp -n "$(stat -c %s Maxx-<version>-x86_64-<edition>.iso)" Maxx-<version>-x86_64-<edition>.iso /dev/sdX
    ```
 3. **Boot it.** Log in as `liveuser` (no password) or `root` (password `freetnu`).
 4. **Connect to Wi-Fi.**
@@ -145,9 +145,9 @@ mode may stay on; disks that are part of a RAID of the firmware's can only be re
 flowchart TB
     subgraph User["User space (Linux ABI)"]
         Apps["Plasma · KWin · SDDM · Firefox · Dolphin · Konsole<br/>PipeWire · bash · curl · Linux binaries (glibc/musl)"]
-        Base["FreeTNU base: bootd (PID 1) · tsh · coreutils · tpkg · tnu-update<br/>wifi · sysinstall · tnu-logind · tnu-nmd · tnu-upowerd · invidio"]
+        Base["Maxx base: bootd (PID 1) · tsh · coreutils · tpkg · tnu-update<br/>wifi · sysinstall · tnu-logind · tnu-nmd · tnu-upowerd · invidio"]
     end
-    subgraph Kernel["FreeTNU kernel (Rust, no_std)"]
+    subgraph Kernel["Maxx kernel (Rust, no_std)"]
         Sys["Linux syscall layer (x86_64, aarch64)"]
         Core["Scheduler · VM (COW, mmap, shm) · signals · futex · epoll · IPC"]
         FS["VFS · page cache · ext3/ext4 root · FAT/ext volumes · procfs/sysfs/devfs"]
@@ -219,7 +219,7 @@ sudo mount -t vfat -o uid=1000 /dev/sdb1 /mnt   # manual mount (FAT read-write, 
 - [The handbook](docs/handbook/01-introduction.md): installing, desktop, laptops, servers, troubleshooting, coming from Linux
 - [Laptops](docs/laptops.md): battery, power profiles, touchpad
 - [Wi-Fi](docs/wifi.md): chips, firmware, `wifi` tool, troubleshooting
-- [KDE Plasma and Wayland](docs/desktop-kde-wayland.md): how the desktop runs on FreeTNU
+- [KDE Plasma and Wayland](docs/desktop-kde-wayland.md): how the desktop runs on Maxx
 - [Editions, roles and applications](docs/editions.md): `tnu-setup`, first boot, services
 - [Servers](docs/servers.md): the server edition, bootd units for nginx, Apache, MariaDB, PostgreSQL, sshd…
 - [Firewall](docs/firewall.md): `tnufw`, the packet filter, flood protection
@@ -231,7 +231,7 @@ sudo mount -t vfat -o uid=1000 /dev/sdb1 /mnt   # manual mount (FAT read-write, 
 - [64-bit ARM](docs/arm64.md): virtual machines on a Mac, which computers, what is missing
 - [Virtual machines](docs/virtual-machines.md): VirtIO devices, a QEMU/libvirt machine without emulated hardware, limits
 - [Testing with QEMU](docs/testing.md): scripted VM tests (`tools/qemu_script.py`)
-- [maketnu](https://github.com/tnuproject/maketnu): make a distribution of your own from FreeTNU
+- [maketnu](https://github.com/tnuproject/maketnu): make a distribution of your own from Maxx
 - [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](NOTICE.md)
 
 ## Building from source
@@ -246,7 +246,7 @@ Requirements (macOS/Homebrew or Linux):
 git clone --recursive https://github.com/tnuproject/freetnu && cd freetnu
 rustup target add x86_64-unknown-none
 make universe       # fetch the packages the image includes (universev2)
-make iso            # minimal edition -> build/FreeTNU-<version>-x86_64-minimal.iso
+make iso            # minimal edition -> build/Maxx-<version>-x86_64-minimal.iso
 make iso-server     # server edition
 make iso-desktop    # kde-desktop edition (Plasma, SDDM, Firefox; the root is gzip-compressed)
 make isos           # all three (build/freetnu.iso links to the last one built)
@@ -273,7 +273,7 @@ docs/          documentation and screenshots
 
 ## Status and known limitations
 
-FreeTNU is a young system. Its desktop runs real KDE software, but some parts
+Maxx is a young system. Its desktop runs real KDE software, but some parts
 are still simpler than Linux's:
 
 - **One big kernel lock.** All CPUs run programs, but kernel code runs under
@@ -319,6 +319,6 @@ are still simpler than Linux's:
 
 ## License
 
-FreeTNU is released under the [BSD-2-Clause license](LICENSE). Third-party
+Maxx is released under the [BSD-2-Clause license](LICENSE). Third-party
 code (Limine, the OpenBSD iwx driver, firmware) keeps its own
 license; see [NOTICE.md](NOTICE.md).

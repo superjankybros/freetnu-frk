@@ -1,4 +1,4 @@
-# Testing FreeTNU
+# Testing Maxx
 
 ## Scripted QEMU runs
 

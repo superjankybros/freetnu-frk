@@ -1,7 +1,7 @@
 # Graphics drivers: design
 
 Hardware-accelerated graphics for Intel, AMD and (later) NVIDIA GPUs by
-running OpenBSD's port of the Linux DRM stack inside FreeTNU, unchanged, on
+running OpenBSD's port of the Linux DRM stack inside Maxx, unchanged, on
 top of the OpenBSD kernel interfaces it was written for.
 
 Status words used here and in every other document, never mixed:
@@ -16,7 +16,7 @@ refuses another tree unless told). DRM core with GEM, TTM, the scheduler,
 atomic KMS, PRIME, sync files and syncobj; `i915` (OpenBSD: inteldrm), `amd`
 (amdgpu), `radeon` (radeondrm). The driver code is MIT, OpenBSD's Linux
 compatibility headers (`drm/include`) and `drm_linux.c` are ISC: both fit
-FreeTNU's BSD licence. Two drivers that OpenBSD does not have come from Linux:
+Maxx's BSD licence. Two drivers that OpenBSD does not have come from Linux:
 section 12.
 
 Measured with `/usr/bin/clang --target=x86_64-unknown-openbsd -ffreestanding
@@ -48,9 +48,9 @@ drivers reach into `struct proc`, `struct device`, `struct vm_page`,
 machine-independent headers every driver file stays byte-identical to
 OpenBSD's and an update is a re-sync, with rewritten headers each of those
 uses is a place to diverge. So: one include root with OpenBSD's MI headers
-unchanged (kbase owns it), a forked `machine/` for FreeTNU (`curcpu()` must
+unchanged (kbase owns it), a forked `machine/` for Maxx (`curcpu()` must
 not assume OpenBSD's `%gs` layout; `pmap.h`, `intr.h`, `mutex.h`, `bus.h`),
-and the *functions* implemented for FreeTNU.
+and the *functions* implemented for Maxx.
 
 ### Decision: what is committed
 
@@ -164,7 +164,7 @@ builds the images in the desktop job only.
     ----------------------------------------------------------------------------------
     OpenBSD kernel interface: 237 functions                                      kbase + gfx glue
     ----------------------------------------------------------------------------------
-    FreeTNU kernel: threads and sleep, memory, PCI, interrupts, ACPI, VFS        Rust
+    Maxx kernel: threads and sleep, memory, PCI, interrupts, ACPI, VFS        Rust
 
 `kernel/src/drivers/drm.rs` (the simpledrm-like device) stays as it is and
 keeps owning `card0` until a driver has attached: section 6.
@@ -220,7 +220,7 @@ real headers unless marked Rust.
 | poll (`fd_drm.c`) | `selwakeup knote_locked` | waking tasks blocked in poll/epoll on the file |
 | ACPI (`acpi_drm.c` + Rust) | `acpi_softc aml_searchname aml_evalnode aml_freevalue aml_nodename hw_vendor hw_prod hw_ver hw_power` | `drivers::aml` (`eval`, `exists`), SMBIOS strings |
 | I²C (`i2c_exec.c`, `i2c_bitbang.c` from OpenBSD's `dev/i2c`, unchanged) | `iic_exec i2c_bitbang_initiate_xfer i2c_bitbang_send_start i2c_bitbang_send_stop i2c_bitbang_read_byte i2c_bitbang_write_byte` | nothing: pure code |
-| console (`wscons_drm.c`) | `rasops_init rasops_alloc_screen rasops_free_screen rasops_show_screen rasops_claim_framebuffer rasops_cmap rasops_getchar rasops_list_font rasops_load_font rasops_scrollback wsdisplay_cnattach wsemuldisplaydevprint wsemuldisplaydevsubmatch ws_get_param ws_set_param vga_console_attached vga_is_console efifb_stolen` | `drivers::console` (section 6): `rasops_init` is where the driver hands FreeTNU the new framebuffer |
+| console (`wscons_drm.c`) | `rasops_init rasops_alloc_screen rasops_free_screen rasops_show_screen rasops_claim_framebuffer rasops_cmap rasops_getchar rasops_list_font rasops_load_font rasops_scrollback wsdisplay_cnattach wsemuldisplaydevprint wsemuldisplaydevsubmatch ws_get_param ws_set_param vga_console_attached vga_is_console efifb_stolen` | `drivers::console` (section 6): `rasops_init` is where the driver hands Maxx the new framebuffer |
 | AGP (`agp_drm.c`) | `agp_find_device agp_acquire agp_release agp_enable agp_get_info intagp_cd` | stubs that find nothing: only the pre-2004 legacy paths and Gen2-4 `intagp` use them. Intel Gen5 and later does not |
 | DRM's own device node (`drm_freetnu.c`) | `drm_cd`, the `drm` `cfattach`, device numbers 226:N | kbase's autoconf |
 
@@ -243,7 +243,7 @@ it with `pmap_enter(pmap, va, pa | PMAP_WC, prot, flags)` and returns; to move
 an object it revokes the mappings (`pmap_page_protect`/`pmap_remove` through
 the pages) and the next access faults again.
 
-FreeTNU's `mm::paging` gets one new backing for this:
+Maxx's `mm::paging` gets one new backing for this:
 
     Backing::Dev { obj: Arc<dyn DevPager>, offset: u64 }
 
@@ -292,7 +292,7 @@ door, in Rust (`drivers/drm/entry.rs`), not in the vendored code:
 - **errno values** above 34 differ (`EAGAIN` 35 vs 11, `ETIMEDOUT` 60 vs
   110, `ENOSYS` 78 vs 38 ...): one table, applied to every result that
   leaves the C side. `ERESTARTSYS`/`ERESTART` become a restart of the system
-  call, which FreeTNU does natively.
+  call, which Maxx does natively.
 
 Nodes: `/dev/dri/card0` (226:0, group video) and `/dev/dri/renderD128`
 (226:128, group render, mode 0666 as on Alpine with seatd), with
@@ -416,12 +416,12 @@ No GPU of the three families exists here (QEMU under TCG on an ARM Mac). What ca
 
 NVIDIA's open kernel modules (MIT) consist of a large part that knows nothing
 of an operating system (`src/nvidia`, the resource manager; `src/nvidia-modeset`,
-displays) and a thin one for Linux. FreeTNU uses the first unchanged and has
+displays) and a thin one for Linux. Maxx uses the first unchanged and has
 its own instead of the second.
 
 - Repository `tnuproject/freetnu-nvidia`, submodule `kernel/compat/nvidia`.
   `tools/mknvidia.py` builds `nvidia.kmod` (13 MiB) and `nvidia-modeset.kmod`.
-  FreeTNU's side is `freetnu/{prim,os,nv,reg,modeset,closed}.c` there and
+  Maxx's side is `freetnu/{prim,os,nv,reg,modeset,closed}.c` there and
   `kernel/src/compat/nvidia.rs`: `/dev/nvidiactl`, `/dev/nvidiaN`,
   `/dev/nvidia-modeset`, `/proc/driver/nvidia`.
 - Turing and later (GTX 16, RTX 20 on): the driver talks to NVIDIA's firmware
@@ -440,9 +440,9 @@ its own instead of the second.
 
 **NVIDIA's binary resource manager** (`nv-kernel.o_binary` of the driver for
 Linux) can take the place of the one built from source. It is not part of
-FreeTNU: the package `nvidia-kernel-closed` has the file as NVIDIA published it,
+Maxx: the package `nvidia-kernel-closed` has the file as NVIDIA published it,
 which its licence allows, and the kernel binds it to `nvidia-closed.kmod`,
-FreeTNU's side compiled for it, in memory (`load_object` in
+Maxx's side compiled for it, in memory (`load_object` in
 `kernel/src/kmod.rs`). It is a relocatable object for a kernel in the last
 2 GiB of the address space, so the two are mapped there, above the kernel. What
 differs from the open one: calls into it bring a stack of their own, calls
@@ -507,7 +507,7 @@ OpenBSD's code follows, so it runs on the core that is already there.
 - The files are in `kernel/compat/bsd/fromlinux/xe`. `tools/linux_sync.py` makes
   them from Linux's: it changes the names that OpenBSD changes too (`mutex` to
   `rwlock`, `page` to `vm_page`, the opposite meaning of `PAGE_MASK`). Changes of
-  FreeTNU are inside `#ifdef __FreeTNU__`. `linux_sync.py check` proves both.
+  Maxx-specific changes are inside `#ifdef __FreeTNU__`. `linux_sync.py check` proves both.
 - Files that are not MIT are never copied. What the driver needs of them is
   written again, from how it is used; `fromlinux/SYNC` marks them `own`.
 - `freetnu/drm/linux_drm.c` is what such a driver finds instead of Linux: PCI,

@@ -1,14 +1,14 @@
 # Installing
 
-Two programs install FreeTNU, and both use the same engine: a graphical one on
+Two programs install Maxx, and both use the same engine: a graphical one on
 the desktop edition and `sysinstall`, with text menus, on all of them.
 
-FreeTNU can have a whole disk, or come beside Windows or another system: see
+Maxx can have a whole disk, or come beside Windows or another system: see
 [below](#beside-another-system).
 
 ## On the desktop
 
-Open **Install FreeTNU** on the desktop. The pages ask for language, time
+Open **Install Maxx** on the desktop. The pages ask for language, time
 zone, keyboard, disk, graphics driver, your name and password. The last page
 shows what is going to happen. Until you press Install there, nothing is
 written.

@@ -66,7 +66,7 @@ fn report(bus: &'static str, v: u16, d: u16, loc: String) -> bool {
     crate::klog!("wlan: {} {:04x}:{:04x} at {}: {} — {}driver {}({}){}{}",
         bus, v, d, loc, desc, if pick.1 == 0 { "" } else { "BSD " }, name, oses(pick.1),
         if others.is_empty() { String::new() } else { alloc::format!(", also {}", others.join(", ")) },
-        if ported { String::new() } else { String::from("; FreeTNU has no driver for it") });
+        if ported { String::new() } else { String::from("; Maxx has no driver for it") });
     SEEN.lock().push(Seen { bus, vendor: v, device: d, location: loc, driver: pick.0, oses: pick.1 });
     true
 }

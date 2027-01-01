@@ -25,7 +25,7 @@ system is the reference of the language.
 ## Skeleton
 
 ```
-.\" FreeTNU manual page. BSD 2-Clause license, see LICENSE in the source tree.
+.\" Maxx manual page. BSD 2-Clause license, see LICENSE in the source tree.
 .Dd December 22, 2026
 .Dt TPKG 8
 .Os

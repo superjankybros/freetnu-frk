@@ -255,7 +255,7 @@ fn dhcp_packet(mac: &[u8; 6], xid: u32, mtype: u8, req: Option<([u8; 4], [u8; 4]
     let host = fs::read_to_string("/etc/hostname").unwrap_or_default();
     let host = host.trim();
     if !host.is_empty() && host.len() < 64 { p.push(12); p.push(host.len() as u8); p.extend_from_slice(host.as_bytes()); }
-    p.extend_from_slice(&[60, 7]); p.extend_from_slice(b"FreeTNU");
+    p.extend_from_slice(&[60, 2]); p.extend_from_slice(b"Mx");
     p.extend_from_slice(&[55, 6, 1, 3, 6, 15, 26, 51]);
     p.extend_from_slice(&[57, 2, 0x05, 0xdc]);
     p.push(255);
@@ -814,7 +814,7 @@ fn httpget(a: &[String]) -> i32 {
     let (hostport, path) = match rest.find('/') { Some(i) => (&rest[..i], &rest[i..]), None => (rest, "/") };
     let (h, port) = match hostport.rsplit_once(':') { Some((h, p)) if !h.contains(':') || h.ends_with(']') => (h, p.parse().unwrap_or(80)), _ => (hostport, 80) };
     let fd = match net::tcp_connect(h, port) { Ok(f) => f, Err(e) => { eprintln!("httpget: {}", e); return 1; } };
-    let req = format!("GET {} HTTP/1.1\r\nHost: {}\r\nUser-Agent: FreeTNU-httpget/1.0\r\nConnection: close\r\n\r\n", path, hostport);
+    let req = format!("GET {} HTTP/1.1\r\nHost: {}\r\nUser-Agent: Mx-httpget/1.0\r\nConnection: close\r\n\r\n", path, hostport);
     net::write_all(fd, req.as_bytes());
     let mut data = Vec::new(); let mut b = [0u8; 16384];
     loop { let n = sys::read(fd, &mut b); if n <= 0 { break; } data.extend_from_slice(&b[..n as usize]); }

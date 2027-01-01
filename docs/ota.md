@@ -3,16 +3,16 @@
 ## For users
 
 ```
-tnu-update check            # is there a newer FreeTNU?
+tnu-update check            # is there a newer Maxx?
 sudo tnu-update apply       # download, verify, snapshot, install
 sudo tnu-update rollback    # back to the system before the last update
 tnu-update status           # version, server, keys, boot disk
 tnu-update history
 ```
 
-On a system that is made from FreeTNU, such as astraOS, `tnu-update` brings FreeTNU up to date below it and
+On a system that is made from Maxx, such as astraOS, `tnu-update` brings Maxx up to date below it and
 leaves alone what that system has made of it; the system itself has its own command (`astra-update`). See
-"Systems made from FreeTNU" in `man tnu-update`.
+"Systems made from Maxx" in `man tnu-update`.
 
 `tnu-update` reads `/etc/tnu-update.conf`:
 
@@ -26,7 +26,7 @@ AutoCheck=yes
 is asked first; the manifest, its signature and so the checksum of the bundle
 always come from `Server`, and a missing or a wrong copy is fetched from there.
 
-`latest/download` always points at the newest FreeTNU release on GitHub, so
+`latest/download` always points at the newest Maxx release on GitHub, so
 `<Server>/stable.manifest` describes the newest version. With `AutoCheck=yes`
 the `60-update-check` service checks 30 seconds after boot and leaves a notice
 that `login` shows when an update is available. Nothing is installed without
@@ -64,7 +64,7 @@ What `apply` does:
      `/var/tpkg/base`, from where it returns when the package is removed.
 5. On installed systems, writes the new kernel (and recovery image) to the EFI
    system partition. The previous kernel stays as `boot/freetnu.old`, with a
-   "FreeTNU (previous kernel)" entry in the boot menu. A live system skips this step.
+   "Maxx (previous kernel)" entry in the boot menu. A live system skips this step.
 6. Runs the bundle's post-update hook, then `tpkg update && tpkg upgrade`, and
    installs packages that are new in this edition. Old downloaded bundles are deleted.
 
@@ -112,10 +112,10 @@ GitHub Actions (`.github/workflows/release.yml`) does everything:
 
 - **Every push and pull request:** builds the ISO and the bundle, boots the ISO
   in QEMU (`tools/ci/smoke.txt`), and uploads the result as a workflow artifact.
-- **A `vX.Y.Z` tag:** also publishes the GitHub release "FreeTNU X.Y.Z" with
+- **A `vX.Y.Z` tag:** also publishes the GitHub release "Maxx X.Y.Z" with
   the ISO, the bundle, `stable.manifest`, `stable.manifest.sig` and `SHA256SUMS`,
   and the same for 64-bit ARM (`stable-aarch64.manifest`, `SHA256SUMS-aarch64`).
-  From then on, every installed FreeTNU sees the update.
+  From then on, every installed Maxx sees the update.
 
 ```
 git tag v0.2.0
@@ -145,7 +145,7 @@ FREETNU_VERSION=0.2.1 make release     # -> build/release/
 ## Testing an update locally
 
 Serve `build/release` over HTTP (`python3 -m http.server 8080` in that
-directory), boot an installed FreeTNU in QEMU, and point it at the host:
+directory), boot an installed Maxx in QEMU, and point it at the host:
 
 ```
 printf 'Channel=stable\nServer=http://10.0.2.2:8080\n' > /etc/tnu-update.conf

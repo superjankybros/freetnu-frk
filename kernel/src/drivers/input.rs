@@ -331,7 +331,7 @@ fn desc(d: usize) -> Desc {
         MOUSE => Desc { name: "ImPS/2 Generic Wheel Mouse", phys: "isa0060/serio1/input0", id: [0x11, 2, 2, 0xab41],
             ev: &[0, 1, 2, 4], keys: mouse_keys, rel: &[0, 1, 6, 8], msc: &[4], sw: &[], abs: &[], props: no_props,
             parent: "platform/i8042/serio1", uevent: "DRIVER=psmouse\nSERIO_TYPE=01\n" },
-        BUTTONS => Desc { name: "FreeTNU ACPI Buttons and Lid Switch", phys: "PNP0C0D/button/input0", id: [0x19, 0, 5, 0],
+        BUTTONS => Desc { name: "Mx ACPI Buttons and Lid Switch", phys: "PNP0C0D/button/input0", id: [0x19, 0, 5, 0],
             ev: &[0, 1, 5], keys: button_keys, rel: &[], msc: &[], sw: &[0], abs: &[], props: no_props,
             parent: "LNXSYSTM:00/LNXSYBUS:00/PNP0C0D:00", uevent: "DRIVER=button\n" },
         TOUCHPAD => Desc { name: "I2C HID Touchpad", phys: "i2c-PNP0C50:00/input0", id: [0x18, 0, 0, 0x100],

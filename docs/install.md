@@ -1,6 +1,6 @@
 # Installing with sysinstall
 
-`sysinstall` installs FreeTNU on a disk, from the live system of any edition.
+`sysinstall` installs Maxx on a disk, from the live system of any edition.
 It has text menus and can also work alone from a file. The kde-desktop edition
 has a graphical installer too; it uses the same engine.
 
@@ -26,7 +26,7 @@ It works on the screen, over a serial line and over SSH, from 80x25 up.
 
 ## Beside Windows or another system
 
-If there is something on the disk, the installer asks where FreeTNU goes:
+If there is something on the disk, the installer asks where Maxx goes:
 
 | | What happens to the rest |
 |---|---|
@@ -35,8 +35,8 @@ If there is something on the disk, the installer asks where FreeTNU goes:
 | Replace a partition | that partition is lost, the others stay |
 | Use the whole disk | everything on it is lost |
 
-FreeTNU gets partitions of its own, an EFI partition too, and does not touch
-that of the other system. The computer then starts FreeTNU's menu, which has an
+Maxx gets partitions of its own, an EFI partition too, and does not touch
+that of the other system. The computer then starts Maxx's menu, which has an
 entry for each system it found and waits 6 seconds. To go back, choose the
 other system in the firmware setup and delete the partitions named `ESP` and
 `FreeTNU`.

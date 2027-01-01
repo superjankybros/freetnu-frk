@@ -142,7 +142,7 @@ fn read_conf() -> (Vec<(String, String)>, bool) {
 
 fn write_conf(st: &St) {
     let (_, auto) = read_conf();
-    let mut t = String::from("# FreeTNU saved wireless networks (managed by 'wifi'). Format: network<TAB>ssid<TAB>passphrase\n");
+    let mut t = String::from("# Maxx saved wireless networks (managed by 'wifi'). Format: network<TAB>ssid<TAB>passphrase\n");
     if !auto { t.push_str("autoconnect off\n"); }
     let mut v: Vec<&Conn> = st.conns.iter().filter(|c| c.wired.is_none() && c.saved).collect();
     v.sort_by(|a, b| b.stamp.cmp(&a.stamp));

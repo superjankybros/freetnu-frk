@@ -51,7 +51,7 @@ DESKTOP_PKGS = uniq(PROFILES["desktop"]["packages"] + [p for a in BASE_APPS for 
 # only on the live desktop, never in an installed system: the graphical installer
 LIVE_DESKTOP_PKGS = ["calamares"]
 # Editions (FREETNU_EDITION, `make iso EDITION=...`):
-#   minimal      the base system (text console, tpkg, Wi-Fi, installer)
+#   minimal      the base system (Sway, Foot, tpkg, Wi-Fi, installer)
 #   server       minimal + administration tools, OpenSSH (enabled), nginx
 #   kde-desktop  minimal + KDE Plasma on Wayland, SDDM and the base applications
 #                ("desktop", the profile's name, means the same)
@@ -451,15 +451,15 @@ def stamp_version():
     osr = os.path.join(STAGE, "etc/os-release")
     f = dict(l.split("=", 1) for l in open(osr).read().splitlines() if "=" in l)
     ver = VERSION or f["VERSION_ID"]
-    code = CODENAME or f.get("VERSION_CODENAME", "genesis").capitalize()
+    code = CODENAME or f.get("VERSION_CODENAME", "falkon").capitalize()
     f["VERSION"] = f'"{ver} ({code})"'; f["VERSION_ID"] = ver
-    f["VERSION_CODENAME"] = code.lower(); f["PRETTY_NAME"] = f'"FreeTNU {ver} {code}"'
+    f["VERSION_CODENAME"] = code.lower(); f["PRETTY_NAME"] = '"MaXX operating system"'
     f["HOME_URL"] = '"https://github.com/tnuproject/freetnu"'
     if BUILD_ID: f["BUILD_ID"] = BUILD_ID
     open(osr, "w").write("".join(f"{k}={v}\n" for k, v in f.items()))
     motd = os.path.join(STAGE, "etc/motd")
     if os.path.exists(motd):
-        m = re.sub(r'FreeTNU [0-9][^ ]* "[^"]*"', f'FreeTNU {ver} "{code}"', open(motd).read(), count=1)
+        m = re.sub(r'Welcome to Maxx [0-9][^ ]* "[^"]*"', f'Welcome to MaXX operating system {ver} "{code}"', open(motd).read(), count=1)
         open(motd, "w").write(m)
 
 def install_limine():

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Assemble the FreeTNU live ISO (BIOS + UEFI hybrid, Limine).
+# Assemble the Maxx live ISO (BIOS + UEFI hybrid, Limine).
 # FREETNU_ARCH=aarch64: the one for 64-bit ARM (UEFI)
 set -eu
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,11 +15,11 @@ case "$ARCH" in
     *) echo "mkiso: FREETNU_ARCH=$ARCH?"; exit 1 ;;
 esac
 INITRD="$BUILD/initrd$S.tar"
-# FreeTNU-<version>-<arch>-<edition>.iso, from the staged root's os-release
+# Maxx-<version>-<arch>-<edition>.iso, from the staged root's os-release
 # (VERSION_ID, VARIANT_ID); build/freetnu.iso links to the last one built
 osr() { sed -n "s/^$1=//p" "$BUILD/rootfs$S/etc/os-release" | tr -d '"'; }
 VERSION="$(osr VERSION_ID)"; EDITION="$(osr VARIANT_ID)"
-OUT="${1:-$BUILD/FreeTNU-${VERSION:-dev}-$ARCH-${EDITION:-minimal}.iso}"
+OUT="${1:-$BUILD/Maxx-${VERSION:-dev}-$ARCH-${EDITION:-minimal}.iso}"
 
 rm -rf "$ISO_ROOT"
 mkdir -p "$ISO_ROOT/boot/limine" "$ISO_ROOT/EFI/BOOT"

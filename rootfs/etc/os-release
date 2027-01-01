@@ -1,9 +1,9 @@
-NAME="FreeTNU"
-VERSION="0.1.0 (Genesis)"
+NAME="MaXX operating system"
+VERSION="0.1.0 (Falkon)"
 ID=freetnu
 VERSION_ID=0.1.0
-VERSION_CODENAME=genesis
-PRETTY_NAME="FreeTNU 0.1.0 Genesis"
+VERSION_CODENAME=falkon
+PRETTY_NAME="MaXX operating system"
 ANSI_COLOR="1;36"
 HOME_URL="https://tnuproject.github.io/freetnu/"
 BUILD_ID=live

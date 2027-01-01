@@ -1,6 +1,6 @@
 # Introduction
 
-FreeTNU is an operating system for 64-bit PCs. It has a kernel of its own,
+Maxx is an operating system for 64-bit PCs. It has a kernel of its own,
 written in Rust, and a small base system, also of its own: the first process,
 the shell, the usual commands, the package manager, the installer. Around them
 runs software you know. The kernel answers the same calls as Linux, so
@@ -14,20 +14,20 @@ and on the website under Manual.
 
 ## Three editions
 
-There is one FreeTNU, in three images that differ in what is installed already:
+There is one Maxx, in three images that differ in what is installed already:
 
 | Edition | What is in it | Memory for the live system |
 |---|---|---|
 | Desktop (`kde-desktop`) | KDE Plasma 6, Firefox, sound, a graphical installer | 4 GB |
 | Server (`server`) | OpenSSH, nginx, git, tmux, cron and roles for web, database, files and mail | 2 GB |
-| Minimal (`minimal`) | the text console, the package manager, Wi-Fi | 1 GB |
+| Minimal (`minimal`) | Sway and Foot, the package manager, Wi-Fi | 1 GB |
 
 You can turn each into any other later, without installing again:
 see [The three editions](08-services.md#change-what-the-system-is).
 
 ## What to expect
 
-FreeTNU is young. It is tested in virtual machines on every change and on one
+Maxx is young. It is tested in virtual machines on every change and on one
 laptop. It is a good system to try, to learn from and to build on. Do not keep
 your only copy of anything on it.
 

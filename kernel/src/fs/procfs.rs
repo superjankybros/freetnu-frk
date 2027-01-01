@@ -35,7 +35,7 @@ pub fn init() {
     let _ = vfs::mkdir_p("/proc/sys/fs/mqueue", 0o555, 0, 0);
     for (n, v) in [("queues_max", "256\n"), ("msg_max", "10\n"), ("msgsize_max", "8192\n"), ("msg_default", "10\n"), ("msgsize_default", "8192\n")] { let _ = vfs::write_file(&format!("/proc/sys/fs/mqueue/{}", n), v.as_bytes(), 0o444); }
     let _ = vfs::mkdir_p("/proc/sys/kernel", 0o555, 0, 0);
-    let _ = vfs::write_file("/proc/sys/kernel/ostype", b"FreeTNU\n", 0o444);
+    let _ = vfs::write_file("/proc/sys/kernel/ostype", b"MaXX-tnu\n", 0o444);
     let _ = vfs::create("/proc/sys/kernel/osrelease", Kind::Proc(ProcFile::Release), 0o444, 0, 0);
     let _ = vfs::write_file("/proc/sys/kernel/pid_max", b"4194304\n", 0o444);
     // bubblewrap and the Steam Runtime read these

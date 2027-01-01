@@ -5,24 +5,24 @@
 //!
 //! Enable with the kernel command line option `wlansim`. The radio appears
 //! as `wlan0` with these networks:
-//!   "FreeTNU-WPA2"  channel 6,  WPA2-PSK/CCMP, passphrase "freetnu-wifi"
-//!   "FreeTNU-Open"  channel 11, open
-//!   "FreeTNU-WPA3"  channel 1,  WPA3 only (hash to element, protected management
+//!   "Mx-WPA2"  channel 6,  WPA2-PSK/CCMP, passphrase "freetnu-wifi"
+//!   "Mx-Open"  channel 11, open
+//!   "Mx-WPA3"  channel 1,  WPA3 only (hash to element, protected management
 //!                   frames, wants a token first; forges deauthentications)
-//!   "FreeTNU-Mixed" channel 3,  WPA2 and WPA3 (hunting and pecking)
+//!   "Mx-Mixed" channel 3,  WPA2 and WPA3 (hunting and pecking)
 //! Each AP is a tiny router at 192.168.77.1 (78, 79, 80) that serves DHCP,
 //! answers ARP and ping, and echoes UDP on port 7.
 //!
-//! With the option `wlaneap` there is a fifth, "FreeTNU-EAP" (channel 9, net
+//! With the option `wlaneap` there is a fifth, "Mx-EAP" (channel 9, net
 //! 81), like that of a company: who comes in is for a server to say. The
 //! access point and the server talk over the interface `ap0` (Port, below).
 //!
 //! With `wlanowe` there are networks without a password that encrypt
-//! nevertheless: "FreeTNU-OWE" (channel 5, net 82) has only that, and
-//! "FreeTNU-Cafe" (channel 7, net 83) is open and names its hidden twin, which
+//! nevertheless: "Mx-OWE" (channel 5, net 82) has only that, and
+//! "Mx-Cafe" (channel 7, net 83) is open and names its hidden twin, which
 //! has it (net 84). `wlanowe=broken`: the twin sends no public key.
 //!
-//! With `wlanroam` there are two access points of "FreeTNU-Roam" (WPA2, net 85,
+//! With `wlanroam` there are two access points of "Mx-Roam" (WPA2, net 85,
 //! channels 2 and 10); the first gets weak 8 s after the station has joined it.
 use crate::net::iface::NetDriver;
 use crate::net::wlan::{self, crypto, sae::{owe, Sae}, Akm, WlanDriver};
@@ -60,7 +60,7 @@ struct Ap {
 #[derive(Clone, Copy, PartialEq)]
 enum Owe { No, Yes, Twin, Names }
 const ROAM: [u8; 6] = [0x02, 0x7e, 0x57, 0xa0, 0x02, 0];
-const TWIN: ([u8; 6], &str) = ([0x02, 0x7e, 0x57, 0xa0, 0x01, 0x07], "_owe.FreeTNU-Cafe");
+const TWIN: ([u8; 6], &str) = ([0x02, 0x7e, 0x57, 0xa0, 0x01, 0x07], "_owe.Mx-Cafe");
 
 #[derive(Clone)]
 struct Sta {
@@ -98,7 +98,7 @@ static FROM_SERVER: spin::Mutex<VecDeque<Vec<u8>>> = spin::Mutex::new(VecDeque::
 impl NetDriver for Port {
     fn transmit(&mut self, f: &[u8]) -> bool { if f.len() > 14 && (f[12..14] == [0x88, 0x8e] || f[12..14] == CONTROL) { let mut q = FROM_SERVER.lock(); if q.len() < 64 { q.push_back(f.to_vec()); } } true }
     fn receive(&mut self) -> Option<Vec<u8>> { TO_SERVER.lock().pop_front() }
-    fn describe(&self) -> String { String::from("the server's side of the simulated access point FreeTNU-EAP") }
+    fn describe(&self) -> String { String::from("the server's side of the simulated access point Mx-EAP") }
 }
 fn to_server(to: &[u8; 6], from: &[u8; 6], ty: [u8; 2], d: &[u8]) {
     let mut f = to.to_vec(); f.extend_from_slice(from); f.extend_from_slice(&ty); f.extend_from_slice(d);
@@ -140,30 +140,30 @@ pub fn attach() -> (WlSim, [u8; 6]) {
     crate::fs::file::random_bytes(&mut r);
     let mac = [0x02, 0x7e, 0x57, r[0], r[1], r[2]];
     let mut pmk = [0u8; 32];
-    crypto::pbkdf2_sha1(PASSPHRASE.as_bytes(), b"FreeTNU-WPA2", 4096, &mut pmk);
+    crypto::pbkdf2_sha1(PASSPHRASE.as_bytes(), b"Mx-WPA2", 4096, &mut pmk);
     let mut mixed = [0u8; 32];
-    crypto::pbkdf2_sha1(PASSPHRASE.as_bytes(), b"FreeTNU-Mixed", 4096, &mut mixed);
+    crypto::pbkdf2_sha1(PASSPHRASE.as_bytes(), b"Mx-Mixed", 4096, &mut mixed);
     let (mut gtk, mut igtk) = ([0u8; 16], [0u8; 16]);
     gtk.copy_from_slice(&r[16..32]); igtk.copy_from_slice(&r[32..48]);
     let mut aps = alloc::vec![
-        Ap { bssid: [0x02, 0x7e, 0x57, 0xa0, 0x00, 0x06], ssid: "FreeTNU-WPA2", channel: 6, rsn: true, sae: false, both: false, eap: false, owe: Owe::No, net: 77, pmk, gtk, igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: 0, weak_at: 0 },
-        Ap { bssid: [0x02, 0x7e, 0x57, 0xa0, 0x00, 0x0b], ssid: "FreeTNU-Open", channel: 11, rsn: false, sae: false, both: false, eap: false, owe: Owe::No, net: 78, pmk: [0; 32], gtk: [0; 16], igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: 0, weak_at: 0 },
-        Ap { bssid: [0x02, 0x7e, 0x57, 0xa0, 0x00, 0x01], ssid: "FreeTNU-WPA3", channel: 1, rsn: true, sae: true, both: false, eap: false, owe: Owe::No, net: 79, pmk: [0; 32], gtk, igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: 0, weak_at: 0 },
-        Ap { bssid: [0x02, 0x7e, 0x57, 0xa0, 0x00, 0x03], ssid: "FreeTNU-Mixed", channel: 3, rsn: true, sae: true, both: true, eap: false, owe: Owe::No, net: 80, pmk: mixed, gtk, igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: 0, weak_at: 0 },
+        Ap { bssid: [0x02, 0x7e, 0x57, 0xa0, 0x00, 0x06], ssid: "Mx-WPA2", channel: 6, rsn: true, sae: false, both: false, eap: false, owe: Owe::No, net: 77, pmk, gtk, igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: 0, weak_at: 0 },
+        Ap { bssid: [0x02, 0x7e, 0x57, 0xa0, 0x00, 0x0b], ssid: "Mx-Open", channel: 11, rsn: false, sae: false, both: false, eap: false, owe: Owe::No, net: 78, pmk: [0; 32], gtk: [0; 16], igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: 0, weak_at: 0 },
+        Ap { bssid: [0x02, 0x7e, 0x57, 0xa0, 0x00, 0x01], ssid: "Mx-WPA3", channel: 1, rsn: true, sae: true, both: false, eap: false, owe: Owe::No, net: 79, pmk: [0; 32], gtk, igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: 0, weak_at: 0 },
+        Ap { bssid: [0x02, 0x7e, 0x57, 0xa0, 0x00, 0x03], ssid: "Mx-Mixed", channel: 3, rsn: true, sae: true, both: true, eap: false, owe: Owe::No, net: 80, pmk: mixed, gtk, igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: 0, weak_at: 0 },
     ];
     if crate::cmdline_arg("wlaneap").is_some() {
-        aps.push(Ap { bssid: EAP_BSSID, ssid: "FreeTNU-EAP", channel: 9, rsn: true, sae: false, both: false, eap: true, owe: Owe::No, net: 81, pmk: [0; 32], gtk, igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: 0, weak_at: 0 });
+        aps.push(Ap { bssid: EAP_BSSID, ssid: "Mx-EAP", channel: 9, rsn: true, sae: false, both: false, eap: true, owe: Owe::No, net: 81, pmk: [0; 32], gtk, igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: 0, weak_at: 0 });
     }
     if crate::cmdline_arg("wlanowe").is_some() {
-        for (bssid, ssid, channel, net, owe) in [([0x02, 0x7e, 0x57, 0xa0, 0x00, 0x05], "FreeTNU-OWE", 5, 82, Owe::Yes), ([0x02, 0x7e, 0x57, 0xa0, 0x00, 0x07], "FreeTNU-Cafe", 7, 83, Owe::Names), (TWIN.0, TWIN.1, 7, 84, Owe::Twin)] {
+        for (bssid, ssid, channel, net, owe) in [([0x02, 0x7e, 0x57, 0xa0, 0x00, 0x05], "Mx-OWE", 5, 82, Owe::Yes), ([0x02, 0x7e, 0x57, 0xa0, 0x00, 0x07], "Mx-Cafe", 7, 83, Owe::Names), (TWIN.0, TWIN.1, 7, 84, Owe::Twin)] {
             aps.push(Ap { bssid, ssid, channel, rsn: owe != Owe::Names, sae: false, both: false, eap: false, owe, net, pmk: [0; 32], gtk, igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: 0, weak_at: 0 });
         }
     }
     if crate::cmdline_arg("wlanroam").is_some() {
         let mut roam = [0u8; 32];
-        crypto::pbkdf2_sha1(PASSPHRASE.as_bytes(), b"FreeTNU-Roam", 4096, &mut roam);
+        crypto::pbkdf2_sha1(PASSPHRASE.as_bytes(), b"Mx-Roam", 4096, &mut roam);
         for (i, channel) in [(1u8, 2), (2, 10)] {
-            aps.push(Ap { bssid: [ROAM[0], ROAM[1], ROAM[2], ROAM[3], ROAM[4], i], ssid: "FreeTNU-Roam", channel, rsn: true, sae: false, both: false, eap: false, owe: Owe::No, net: 85, pmk: roam, gtk, igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: i, weak_at: 0 });
+            aps.push(Ap { bssid: [ROAM[0], ROAM[1], ROAM[2], ROAM[3], ROAM[4], i], ssid: "Mx-Roam", channel, rsn: true, sae: false, both: false, eap: false, owe: Owe::No, net: 85, pmk: roam, gtk, igtk, ipn: 0, sta: None, seq: 0, last_beacon: 0, roam: i, weak_at: 0 });
         }
     }
     (WlSim { mac, channel: 1, aps, rx: VecDeque::new() }, mac)
@@ -670,7 +670,7 @@ impl NetDriver for WlSim {
         if self.rx.is_empty() { self.tick(); }
         self.rx.pop_front()
     }
-    fn describe(&self) -> String { String::from("wlsim simulated 802.11 radio (test APs FreeTNU-WPA2, -WPA3, -Mixed, -Open)") }
+    fn describe(&self) -> String { String::from("wlsim simulated 802.11 radio (test APs Mx-WPA2, -WPA3, -Mixed, -Open)") }
     fn wlan(&mut self) -> Option<&mut dyn WlanDriver> { Some(self) }
     fn speed_mbps(&self) -> u32 { 54 }
 }

@@ -11,7 +11,7 @@ networks, addresses and serial numbers.
 
 ## Graphics
 
-Every screen works at once: FreeTNU uses the picture the firmware sets up and
+Every screen works at once: Maxx uses the picture the firmware sets up and
 draws with the processor. With a driver for the graphics chip the desktop is
 drawn by it, resolutions can be changed, and external screens work.
 

@@ -225,7 +225,7 @@ pub fn main(a: &[String]) -> i32 {
             match l.split_once('=').unwrap_or((l, "")) {
                 ("quiet" | "silent", _) => quiet = true, ("regexp-extended", _) => ere = true, ("separate", _) => sep = true, ("in-place", s) => inplace = Some(s.to_string()), ("posix" | "unbuffered" | "sandbox", _) => {}
                 ("expression", s) => add(&mut script, s), ("file", s) => match fs::read_to_string(s) { Ok(t) => add(&mut script, t.trim_end_matches('\n')), Err(e) => { eprintln!("sed: {}: {}", s, sys::strerror(e)); return 1; } },
-                ("version", _) => { println!("sed (FreeTNU) 1.0"); return 0; }
+                ("version", _) => { println!("sed (Maxx) 1.0"); return 0; }
                 _ => { eprintln!("sed: {}: no such option", w); return 1; }
             }
         } else if w.len() > 1 && w.starts_with('-') {
