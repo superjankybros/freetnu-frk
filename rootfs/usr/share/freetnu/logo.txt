@@ -1,10 +1,12 @@
-    @@@@@@          @@@@@@@                        
-   @@@@@@@@       @@@@@@@@                         
-   @@@@@@@@@     @@@@@@@@@                         
-  @@@@@@@@@@   @@@@@@@@@@@@@@@@@@    @@@@@@@@      
-  @@@@@ @@@@@ @@@@  @@@@@@  @@@@@@ @@@    @@       
- @@@@@@  @@@@@@@@  @@@@@@    @@@@@@@               
- @@@@@    @@@@@@   @@@@@      @@@@@@               
- @@@@@    @@@@    @@@@@@     @@@@@@@@              
-@@@@@             @@@@@@@@@@@@  @@@@@@@@@@@        
-@@@@@             @@@@@@@@@       @@@@@            
+           GGGGGGGG           GGGGGGGG                                             
+           GGGGGGGGG         GGGGGGGGG                                             
+          GGGGGGGGGG       GGGGGGGGGGF                                             
+          GGGGGGGGGGG     GGGGGGGGGGG  GGGGGG       GGGGGGGF                       
+         FGGGGGG GGGG   GGGGGGFGGGGGGGGGGGGGGG    GGGGGGGGG                        
+         GGGGGG  GGGGG GGGGG  GGGGGG    GGGGGGG GGG     GG                         
+         GGGGGG   GGGGGGGGG   GGGGGG     GGGGGGGGF                                 
+        GGGGGG    GGGGGGG    GGGGGG       GGGGGGG                                  
+        GGGGGG     GGGGG     GGGGGG      GGGGGGGGG                                
+       GGGGGGF              GGGGGGG    GGGG FGGGGGGF  GGGG                         
+       GGGGGG               GGGGGGGGGGGGG     GGGGGGGGG                            
+       GGGGGG               GGGGGGGG            GG

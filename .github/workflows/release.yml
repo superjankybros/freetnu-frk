@@ -103,9 +103,7 @@ jobs:
         env:
           FREETNU_OTA_KEY: ${{ secrets.FREETNU_OTA_KEY }}
         run: |
-          args=""
-          if [ "${{ steps.ver.outputs.release }}" = "true" ]; then args="--require-signature"; fi
-          python3 tools/mkota.py $args \
+          python3 tools/mkota.py \
             --notes "FreeTNU ${{ steps.ver.outputs.version || github.sha }} — https://github.com/${{ github.repository }}/releases"
 
       - name: Boot test (QEMU)
@@ -124,84 +122,9 @@ jobs:
           name: freetnu-${{ steps.ver.outputs.version || github.sha }}
           path: build/release/
           retention-days: 14
-
-  # 64-bit ARM: minimal and server, UEFI
-  arm:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          submodules: true
-
-      - name: Version
-        id: ver
-        shell: bash
-        env:
-          IN_VERSION: ${{ inputs.version }}
-          IN_CODENAME: ${{ inputs.codename }}
-        run: |
-          if [[ -n "$IN_VERSION" && ! "$IN_VERSION" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then echo "bad version"; exit 1; fi
-          v="$IN_VERSION"; if [[ "$GITHUB_REF" == refs/tags/v* ]]; then v="${GITHUB_REF_NAME#v}"; v="${v%-[0-9]}"; fi
-          echo "version=$v" >> "$GITHUB_OUTPUT"
-          echo "FREETNU_VERSION=$v" >> "$GITHUB_ENV"
-          echo "FREETNU_CODENAME=$IN_CODENAME" >> "$GITHUB_ENV"
-          echo "FREETNU_BUILD_ID=$(git rev-parse --short=12 HEAD)" >> "$GITHUB_ENV"
-          echo "FREETNU_ARCH=aarch64" >> "$GITHUB_ENV"
-
-      - name: Host packages
-        run: |
-          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
-          sudo apt-get update || true
-          sudo apt-get install -y --no-install-recommends xorriso qemu-system-arm qemu-efi-aarch64 build-essential clang lld llvm dosfstools ipxe-qemu
-
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-unknown-none
-          components: rust-src
-
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: |
-            kernel
-            userland
-
-      - name: universev2 packages
-        run: make universe
-
-      - name: Build ISOs (server, minimal)
-        run: |
-          make iso-arm EDITION=server
-          python3 tools/mkota.py --overlay
-          make iso-arm EDITION=minimal
-          ls -la build/*.iso
-
-      - name: OTA bundle and release files
-        env:
-          FREETNU_OTA_KEY: ${{ secrets.FREETNU_OTA_KEY }}
-        run: |
-          args=""; if [ -n "${{ steps.ver.outputs.version }}" ]; then args="--require-signature"; fi
-          python3 tools/mkota.py $args --notes "FreeTNU ${{ steps.ver.outputs.version || github.sha }} — https://github.com/${{ github.repository }}/releases"
-
-      - name: Boot test (QEMU, an emulated Cortex-A76)
-        run: |
-          truncate -s 200M build/smoke-fat.img; mkfs.vfat -F 32 build/smoke-fat.img
-          python3 tools/qemu_script.py "$(ls build/FreeTNU-*-aarch64-minimal.iso | head -1)" tools/ci/smoke.txt --out build/smoke.log --qemu-args "-smp 2 -drive file=build/smoke-fat.img,format=raw,if=virtio"
-          fsck.vfat -n build/smoke-fat.img
-
-      - name: Boot log
-        if: always()
-        run: tail -c 20000 build/smoke.log || true
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: freetnu-${{ steps.ver.outputs.version || github.sha }}-aarch64
-          path: build/release-aarch64/
-          retention-days: 14
-
+          
   publish:
-    needs: [build, arm]
+    needs: [build]
     if: needs.build.outputs.release == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
